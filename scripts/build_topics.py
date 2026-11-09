@@ -114,7 +114,7 @@ TOPICS = [
         "helpers": [
             ("Neuropsychologist", "Can assess memory and thinking, and suggest strategies matched to your strengths."),
             ("Occupational therapist", "Can help adapt routines, set up prompts and make the home easier to navigate."),
-            ("Pharmacist", "Can advise on medication timing and organisers, and check reminders match your prescription."),
+            ("Pharmacist", "Can advise on medication timing and organizers, and check reminders match your prescription."),
         ],
         "note": "Reminders can fail or be dismissed, and they do not confirm that a dose was taken. They are not a substitute for clinical advice.",
     },
@@ -132,13 +132,13 @@ TOPICS = [
             ("Reading", "Print, screens, labels and signs may need to be larger, higher contrast, spoken or in braille."),
             ("Getting around", "Steps, kerbs, obstacles and unfamiliar places may need different cues."),
             ("Light and glare", "Bright light, dim rooms or reflections can make a big difference to what's visible."),
-            ("Recognising things", "Faces, colors, money or packaging may be identified through other means."),
+            ("Recognizing things", "Faces, colors, money or packaging may be identified through other means."),
         ],
         "tools": [
             ("Already on many devices", [
                 "Screen readers: VoiceOver (Apple), TalkBack (Android) and Narrator (Windows).",
                 "Zoom, magnifier and larger text settings.",
-                "Dark mode, colour filters, increased contrast and reduced transparency.",
+                "Dark mode, color filters, increased contrast and reduced transparency.",
                 "Camera-based magnifier apps for reading menus, labels and post.",
             ]),
             ("Low-tech and everyday", [
