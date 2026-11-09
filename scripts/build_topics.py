@@ -162,7 +162,7 @@ TOPICS = [
         ],
         "steps": [
             ("Explore display settings", "Try text size, bold text, contrast and zoom on the device you use most."),
-            ("Learn a few gestures", "If you're trying a screen reader, practise a handful of gestures in a quiet moment. Built-in tutorials can help."),
+            ("Learn a few gestures", "If you're trying a screen reader, practice a handful of gestures in a quiet moment. Built-in tutorials can help."),
             ("Adjust one space", "Improve lighting or add tactile markers to one area you use daily, such as the kitchen."),
         ],
         "helpers": [
