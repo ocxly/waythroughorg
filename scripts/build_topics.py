@@ -1,0 +1,611 @@
+#!/usr/bin/env python3
+"""Generate the nine Waythrough topic pages into public/topics/.
+
+Edit the TOPICS data below, then run:  python3 scripts/build_topics.py
+Shared look and behaviour come from public/waythrough.css and public/waythrough.js.
+"""
+from html import escape
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent.parent / "public" / "topics"
+
+TOPICS = [
+    {
+        "slug": "mind-and-learning",
+        "anchor": "mind",
+        "title": "Mind and learning",
+        "short": "Mind & learning",
+        "description": "Tools and approaches for ADHD, autism, dyslexia and other ways of thinking and learning.",
+        "intro": [
+            "ADHD, autism, dyslexia, dyspraxia and other neurodivergent experiences can shape attention, learning, sensory needs and executive functioning: the skills used to plan, start, switch and finish tasks.",
+            "None of this is a measure of intelligence or effort. Many barriers come from environments built around one way of thinking. The right tool changes the task to fit you, rather than asking you to change to fit the task.",
+        ],
+        "involves": [
+            ("Starting and switching", "Getting going on a task, or moving from one activity to another, may take more effort or a clear cue."),
+            ("Reading and writing", "Dense text, small print or spelling can slow things down, even when understanding is strong."),
+            ("Sensory load", "Noise, light, textures or busy spaces can be draining, distracting or painful."),
+            ("Time and planning", "Estimating how long things take, or holding many steps in mind at once, can be harder."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Text-to-speech to listen to web pages, documents and messages (often called Spoken Content, Select to Speak or Read Aloud).",
+                "Dictation and speech-to-text to capture ideas without typing.",
+                "Focus modes and notification controls to quiet interruptions on your terms.",
+                "Reader views that strip clutter from web pages, with adjustable font, spacing and colours.",
+            ]),
+            ("Low-tech and everyday", [
+                "Visual checklists, sticky notes or a whiteboard for steps you can see at a glance.",
+                "Noise-reducing headphones, ear defenders or sunglasses for sensory comfort.",
+                "Body doubling: working alongside someone, in person or online, for gentle structure.",
+                "Coloured overlays or tinted paper, if they feel more comfortable to read from.",
+            ]),
+            ("Specialist options", [
+                "Mind-mapping and visual planning software for organising ideas.",
+                "Dyslexia-friendly reading and writing tools with word prediction and spell support.",
+                "Augmentative and alternative communication (AAC) for times when speaking is hard or not possible.",
+                "Visual timers that show time passing, used only if they reduce pressure rather than add it.",
+            ]),
+        ],
+        "check": [
+            "Does it reduce effort, or add another thing to manage?",
+            "Can you turn off streaks, badges, alerts and sounds you don't want?",
+            "Does it work across the devices you already use?",
+            "Is there a free trial, and is it easy to cancel?",
+        ],
+        "steps": [
+            ("Notice the sticking point", "Pick one moment that regularly takes more energy than it should: starting emails, reading long documents, leaving the house on time."),
+            ("Try one adjustment", "Turn on text-to-speech, set up a single visual checklist, or try dictation for one week."),
+            ("Keep what helps", "If it adds pressure or noise, drop it. A tool that works on some days and not others is still a valid tool."),
+        ],
+        "helpers": [
+            ("Occupational therapist", "Can help with routines, sensory needs and practical strategies at home, study or work."),
+            ("Specialist teacher or assessor", "Can identify learning differences and recommend reading, writing or exam support."),
+            ("Peer communities", "Groups led by neurodivergent people often share the most practical, lived-in tips."),
+        ],
+        "note": "Diagnosis can open doors to support, but you don't need a label to try a tool that helps. Individual experiences vary widely.",
+    },
+    {
+        "slug": "memory-and-neurology",
+        "anchor": "memory",
+        "title": "Memory and neurological needs",
+        "short": "Memory & neurology",
+        "description": "External prompts, routines and tools for brain injury, memory changes and neurological conditions.",
+        "intro": [
+            "Brain injury, stroke, dementia, epilepsy and other neurological conditions can affect memory, concentration, sequencing and processing speed. Changes can be steady, gradual or vary from day to day.",
+            "External supports put information somewhere outside your head where you can return to it. That isn't a shortcut or a failure. It frees energy for the things you care about.",
+        ],
+        "involves": [
+            ("Remembering plans", "Appointments, conversations or where something was put may be harder to recall."),
+            ("Following a sequence", "Multi-step tasks, like cooking or getting ready, may need prompts along the way."),
+            ("Processing speed", "Taking in new information can take longer, especially when tired or rushed."),
+            ("Fatigue", "Thinking can be tiring after a brain injury. Mental energy may run out sooner than expected."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "A single shared calendar with alerts, so plans live in one place.",
+                "Voice assistants for quick reminders: \"remind me at 3pm to call the pharmacy\".",
+                "Simplified home screens or modes with fewer, larger options (for example Assistive Access on Apple devices).",
+                "Photo albums labelled with names, places and dates.",
+            ]),
+            ("Low-tech and everyday", [
+                "A wall calendar or whiteboard in a spot you pass every day.",
+                "A notebook kept in the same place, for notes from calls and appointments.",
+                "Labelled cupboards and drawers, using words or pictures.",
+                "A daily routine card showing the usual order of the day.",
+            ]),
+            ("Specialist options", [
+                "Step-by-step prompting apps that guide routines with words, photos or audio.",
+                "Automatic pill dispensers that unlock doses at set times.",
+                "Locator tags for keys, wallets and bags.",
+                "Seizure-alert devices, chosen with advice from your neurology team.",
+            ]),
+        ],
+        "check": [
+            "Is it simple enough to use on a tired or difficult day?",
+            "Who else, if anyone, can see or change your reminders and information?",
+            "What happens if the battery dies or the internet drops?",
+            "Can a trusted person help set it up and keep it updated, if you want that?",
+        ],
+        "steps": [
+            ("Choose one anchor", "Pick one place for plans, such as a phone calendar or a wall calendar, and use only that."),
+            ("Add one prompt", "Set a reminder for a single daily task that matters, with a clear label saying what to do."),
+            ("Review weekly", "Once a week, check what worked and what was missed. Adjust the prompt, not yourself."),
+        ],
+        "helpers": [
+            ("Neuropsychologist", "Can assess memory and thinking, and suggest strategies matched to your strengths."),
+            ("Occupational therapist", "Can help adapt routines, set up prompts and make the home easier to navigate."),
+            ("Pharmacist", "Can advise on medication timing and organisers, and check reminders match your prescription."),
+        ],
+        "note": "Reminders can fail or be dismissed, and they do not confirm that a dose was taken. They are not a substitute for clinical advice.",
+    },
+    {
+        "slug": "vision",
+        "anchor": "vision",
+        "title": "Vision",
+        "short": "Vision",
+        "description": "Screen readers, magnification, braille and other tools for blind and low-vision people.",
+        "intro": [
+            "Blindness and low vision cover a wide range of experiences: central or peripheral vision loss, blurred vision, light sensitivity, difficulty with contrast, or no light perception at all. Many people's vision changes over time or with lighting and fatigue.",
+            "Information can be spoken, enlarged, made more distinct, or read through touch. Good access offers choices rather than assuming everyone uses sight in the same way.",
+        ],
+        "involves": [
+            ("Reading", "Print, screens, labels and signs may need to be larger, higher contrast, spoken or in braille."),
+            ("Getting around", "Steps, kerbs, obstacles and unfamiliar places may need different cues."),
+            ("Light and glare", "Bright light, dim rooms or reflections can make a big difference to what's visible."),
+            ("Recognising things", "Faces, colours, money or packaging may be identified through other means."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Screen readers: VoiceOver (Apple), TalkBack (Android) and Narrator (Windows).",
+                "Zoom, magnifier and larger text settings.",
+                "Dark mode, colour filters, increased contrast and reduced transparency.",
+                "Camera-based magnifier apps for reading menus, labels and post.",
+            ]),
+            ("Low-tech and everyday", [
+                "Good task lighting and anti-glare filters or tinted glasses.",
+                "Tactile bump dots and high-contrast tape on appliances and steps.",
+                "Bold-lined paper and thick black pens.",
+                "A white cane or guide dog, with orientation and mobility training.",
+            ]),
+            ("Specialist options", [
+                "Refreshable braille displays that work with phones and computers.",
+                "Desktop video magnifiers (CCTVs) for reading print and handwriting.",
+                "OCR and AI description apps that read printed text or describe scenes.",
+                "Talking devices such as scales, thermometers and labelling systems.",
+            ]),
+        ],
+        "check": [
+            "Does it work with the screen reader or magnifier you already use?",
+            "Can you set it up independently, or will you need help the first time?",
+            "Is there training available, especially for braille or screen readers?",
+            "How does it perform in the lighting where you'll actually use it?",
+        ],
+        "steps": [
+            ("Explore display settings", "Try text size, bold text, contrast and zoom on the device you use most."),
+            ("Learn a few gestures", "If you're trying a screen reader, practise a handful of gestures in a quiet moment. Built-in tutorials can help."),
+            ("Adjust one space", "Improve lighting or add tactile markers to one area you use daily, such as the kitchen."),
+        ],
+        "helpers": [
+            ("Rehabilitation or vision support worker", "Can teach daily-living skills and recommend equipment."),
+            ("Orientation and mobility specialist", "Can teach safe travel with a cane or other aids."),
+            ("Optometrist or low-vision clinic", "Can assess vision and prescribe magnifiers and other optical aids."),
+        ],
+        "note": "AI descriptions and OCR can be wrong. Do not use them as your sole navigation or safety guide.",
+    },
+    {
+        "slug": "hearing",
+        "anchor": "hearing",
+        "title": "Hearing",
+        "short": "Hearing",
+        "description": "Captions, sign language, visual alerts and hearing technology for Deaf and hard-of-hearing people.",
+        "intro": [
+            "Deaf and hard-of-hearing people have varied languages, identities and preferences. Some use a sign language as their first language and identify as culturally Deaf. Others lose hearing later in life, use hearing technology, lipread, or combine approaches.",
+            "Access might mean sign language, written information, captions, sound support, or a combination. The person gets to choose what works for them.",
+        ],
+        "involves": [
+            ("Conversations", "Group talk, background noise, masks and phone calls can make following speech hard."),
+            ("Alerts", "Doorbells, alarms, timers and announcements may be missed if they rely on sound."),
+            ("Media and events", "Videos, films, lectures and meetings may need captions or interpretation."),
+            ("Listening fatigue", "Concentrating to follow speech can be tiring over a long day."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Live captions for calls, videos and audio (Live Caption on Android, Live Captions on Apple devices and Windows).",
+                "Sound recognition that alerts you to alarms, doorbells or a baby crying.",
+                "Flash or vibration for notifications.",
+                "Video calls for sign-language conversations, and text-based messaging.",
+            ]),
+            ("Low-tech and everyday", [
+                "Choosing seats with a clear view of faces and away from noise.",
+                "Asking speakers to face you, rephrase rather than repeat, and share notes.",
+                "A notepad or phone notes app for quick written exchanges.",
+                "Agreeing simple signs or gestures with family and friends.",
+            ]),
+            ("Specialist options", [
+                "Hearing aids and cochlear implants, with individual professional support.",
+                "Hearing loops and personal FM or Bluetooth microphones.",
+                "Vibrating or flashing alarm clocks, smoke alarms and doorbells.",
+                "Professional sign-language interpreters and live human captioning (CART).",
+            ]),
+        ],
+        "check": [
+            "Does it connect to your hearing aids, implant or phone?",
+            "How accurate are the captions in the accents and settings you'll use them in?",
+            "Will it alert you while you're asleep, if that matters for safety?",
+            "Can you book qualified interpreters, and who pays for them in that setting?",
+        ],
+        "steps": [
+            ("Turn on captions", "Enable live captions on one device and try them on a video or call."),
+            ("Set visual alerts", "Switch on flash or vibration for notifications, and sound recognition if available."),
+            ("Share one request", "Tell one person or workplace what helps most: facing you, captions on, or an interpreter."),
+        ],
+        "helpers": [
+            ("Audiologist", "Can test hearing and fit and adjust hearing aids or other devices."),
+            ("Deaf-led organisations", "Can connect you with sign-language classes, community and advocacy."),
+            ("Interpreting and captioning services", "Can provide qualified interpreters and human captioners for events and appointments."),
+        ],
+        "note": "Automatic captions can miss words and meaning. They do not replace requested sign-language access or a qualified interpreter.",
+    },
+    {
+        "slug": "communication",
+        "anchor": "communication",
+        "title": "Speech and communication",
+        "short": "Communication",
+        "description": "AAC, text-to-speech and other ways to communicate for people with aphasia, dysarthria or who are nonspeaking.",
+        "intro": [
+            "Aphasia can affect understanding or finding words; dysarthria can affect the clarity of speech. Some people are nonspeaking all or some of the time, including some autistic people, people with cerebral palsy or motor neurone disease (MND/ALS), and others.",
+            "Communication differences do not indicate intelligence. Allow time, address the person directly, and respect their chosen method.",
+        ],
+        "involves": [
+            ("Finding words", "Knowing what you want to say but struggling to get the words out, or to understand others."),
+            ("Being understood", "Speech that others find hard to follow, especially on the phone or in noise."),
+            ("Time pressure", "Conversations that move faster than you can respond."),
+            ("Changing needs", "Speech that varies with fatigue, stress or a progressive condition."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Text-to-speech apps for typing and speaking messages aloud.",
+                "Saved phrases and keyboard shortcuts for things you say often.",
+                "Voice banking or personal voice features that create a synthetic voice from recordings of your own.",
+                "Messaging and video calls with live captions for the other person.",
+            ]),
+            ("Low-tech and everyday", [
+                "Communication boards with letters, words, symbols or photos.",
+                "A pen and pad, or a card explaining how best to communicate with you.",
+                "Yes/no cards and pointing to choices.",
+                "Agreeing signals with family and close friends.",
+            ]),
+            ("Specialist options", [
+                "Dedicated AAC apps and devices with symbol or text vocabularies.",
+                "Eye-gaze access for selecting words by looking at them.",
+                "Switches that let a small movement select from a scanning menu.",
+                "Message banking: recording your own phrases to use later.",
+            ]),
+        ],
+        "check": [
+            "Can the vocabulary grow and change with you?",
+            "Can it be used quickly enough for everyday conversation?",
+            "Is the voice one you are comfortable with?",
+            "Is there a low-tech backup for when a device needs charging or breaks?",
+        ],
+        "steps": [
+            ("Note your common phrases", "Write down ten things you say most often, then save them in a phrase app or on a card."),
+            ("Try a text-to-speech app", "Use it in a low-pressure setting first, such as ordering a coffee."),
+            ("Tell people what helps", "Share a short note: give me time, ask yes/no questions, don't finish my sentences."),
+        ],
+        "helpers": [
+            ("Speech and language therapist", "Can assess communication and recommend AAC and strategies."),
+            ("AAC specialist service", "Can trial and set up high-tech systems, including eye gaze."),
+            ("Voice banking support", "Specialist teams can help record your voice early if speech may change."),
+        ],
+        "note": "If a progressive condition may affect your speech, ask about voice and message banking early, while recording is easier.",
+    },
+    {
+        "slug": "shoulders-arms-and-hands",
+        "anchor": "hands",
+        "title": "Shoulders, arms, and hands",
+        "short": "Shoulders, arms & hands",
+        "description": "Voice control, switches, adaptive keyboards and everyday aids for reach, grip and tremor.",
+        "intro": [
+            "Limb differences, arthritis, repetitive strain, tremor, stroke and other conditions can affect reach, grip, precision, strength or comfort. Pain and stiffness may change through the day.",
+            "A task should not depend on one particular movement. Changing the input method, or the object itself, can open a different route.",
+        ],
+        "involves": [
+            ("Grip and strength", "Opening jars, turning keys or holding a phone may be painful or difficult."),
+            ("Precision", "Small buttons, touchscreens and handwriting can be hard with tremor or reduced dexterity."),
+            ("Reach", "High shelves, back fastenings or using both hands at once may not be practical."),
+            ("Repetition", "Typing, scrolling or clicking for long periods can cause pain or fatigue."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Voice control to navigate, type and run commands (Voice Control on Apple, Voice Access on Android and Windows).",
+                "Touch accommodations: adjust hold duration, ignore repeated touches, or use a single tap.",
+                "Sticky keys, slow keys and keyboard shortcuts.",
+                "On-screen shortcuts such as AssistiveTouch or the Accessibility Menu.",
+            ]),
+            ("Low-tech and everyday", [
+                "Wide-grip cutlery, pens and kitchen tools.",
+                "Jar openers, tap turners and key turners.",
+                "Dressing aids such as button hooks, zip pulls and long-handled shoehorns.",
+                "Non-slip mats to hold items steady.",
+            ]),
+            ("Specialist options", [
+                "Switch access to control devices with one or two simple movements.",
+                "Adaptive keyboards, keyguards, trackballs and head or mouth pointers.",
+                "Arm supports and mounts for phones and tablets.",
+                "Prosthetics as optional, individualised tools, not a requirement for independence or belonging.",
+            ]),
+        ],
+        "check": [
+            "Does it reduce pain and effort, or move the strain somewhere else?",
+            "Can it be positioned where you can actually reach it?",
+            "How does it work when you're tired, or on a bad pain day?",
+            "Can you try it before buying?",
+        ],
+        "steps": [
+            ("Try voice for one task", "Use dictation for messages or voice control to open apps for a few days."),
+            ("Swap one object", "Replace one painful everyday item, such as a pen or mug, with a wider-grip version."),
+            ("Adjust touch settings", "Change hold duration or tap settings so accidental touches stop counting."),
+        ],
+        "helpers": [
+            ("Occupational therapist", "Can assess everyday tasks and recommend aids, splints and adaptations."),
+            ("Hand therapist or physiotherapist", "Can help with pain, strength and joint protection."),
+            ("Prosthetist", "Can discuss whether a prosthesis would help, and fit and adjust it."),
+        ],
+        "note": "Fit, positioning, fatigue and the environment matter as much as a feature list.",
+    },
+    {
+        "slug": "spine-and-mobility",
+        "anchor": "mobility",
+        "title": "Spine and whole-body mobility",
+        "short": "Spine & mobility",
+        "description": "Wheelchairs, seating, environmental controls and route planning for whole-body mobility.",
+        "intro": [
+            "Spinal cord injury, cerebral palsy, multiple sclerosis (MS), muscular dystrophy and other conditions can affect movement, balance, posture and positioning in varied ways. Needs may be stable or change over time.",
+            "Mobility support is about comfort, choice and access, not a hierarchy of how people move. Using a wheelchair can mean more freedom, not less.",
+        ],
+        "involves": [
+            ("Getting around", "Distance, steps, slopes and surfaces affect which routes and places are practical."),
+            ("Positioning and comfort", "Seating and posture affect pain, skin health, breathing and energy."),
+            ("Reaching controls", "Light switches, doors and appliances may be out of reach or hard to operate."),
+            ("Transfers", "Moving between bed, chair, car and toilet may need equipment or assistance."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Voice assistants and smart-home apps to control lights, heating and plugs.",
+                "Switch control and voice control for phones and computers.",
+                "Maps with wheelchair-accessible route options, where available.",
+                "Phone mounts that attach to wheelchairs or beds.",
+            ]),
+            ("Low-tech and everyday", [
+                "Grab rails, reachers and lever-style handles.",
+                "Portable ramps and threshold ramps.",
+                "Transfer boards and turning aids.",
+                "Rearranging rooms to keep everyday items within reach.",
+            ]),
+            ("Specialist options", [
+                "Manual and powered wheelchairs, with individually assessed seating.",
+                "Pressure-relief cushions and mattresses.",
+                "Environmental control systems for doors, windows, beds and TVs.",
+                "Hoists, standing frames and wheelchair-accessible vehicles.",
+            ]),
+        ],
+        "check": [
+            "Has your seating been assessed by someone qualified?",
+            "Will it fit through your doors, into your car and onto transport you use?",
+            "Who repairs it, and how quickly, if it breaks?",
+            "What's the backup if a powered device or smart control fails?",
+        ],
+        "steps": [
+            ("Map one barrier", "Note one place at home where reaching or moving is hardest."),
+            ("Try a smart control", "Put one lamp or appliance on a smart plug you can control by voice or app."),
+            ("Plan one trip", "Check access information for one regular journey, and contact the venue to confirm details."),
+        ],
+        "helpers": [
+            ("Wheelchair and seating service", "Can assess, prescribe and adjust wheelchairs and seating."),
+            ("Occupational therapist", "Can advise on home adaptations, transfers and equipment."),
+            ("Physiotherapist", "Can help with posture, movement, strength and pain management."),
+        ],
+        "note": "Map access information can be outdated. Check important details with the venue or transport provider and plan alternatives where possible.",
+    },
+    {
+        "slug": "energy-and-pain",
+        "anchor": "energy",
+        "title": "Energy, pain, and internal conditions",
+        "short": "Energy & pain",
+        "description": "Pacing, remote access and comfort tools for chronic pain, fatigue, long COVID and internal conditions.",
+        "intro": [
+            "Chronic pain, ME/CFS, long COVID, fibromyalgia, and heart, lung, gut or autoimmune conditions may affect what is manageable from one day to the next. Symptoms can fluctuate, and pushing too hard can lead to a crash later.",
+            "Needs can be substantial even when they are not visible. Rest, pacing and remote participation are valid choices, not signs of giving up.",
+        ],
+        "involves": [
+            ("Limited energy", "Everyday tasks may use up energy that doesn't return quickly after rest."),
+            ("Pain", "Ongoing pain can affect sleep, concentration, mood and movement."),
+            ("Unpredictability", "Good and bad days can be hard to plan around, for you and for others."),
+            ("Being believed", "Invisible symptoms are sometimes doubted, which adds its own strain."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Calendar blocks for rest, scheduled as seriously as appointments.",
+                "Online shopping, banking and appointments to save trips.",
+                "Smart-home controls for lights and heating from bed or sofa.",
+                "Notes or symptom diaries, if tracking helps rather than adds worry.",
+            ]),
+            ("Low-tech and everyday", [
+                "A perching stool for kitchen tasks and washing.",
+                "Heat packs, supportive pillows and comfortable seating.",
+                "Splitting tasks into smaller pieces across the day or week.",
+                "A \"bad day\" plan: easy meals, a short to-do list and who to call.",
+            ]),
+            ("Specialist options", [
+                "Pacing apps that estimate activity load (heart-rate based pacing is used by some people with ME/CFS and long COVID).",
+                "Mobility aids such as a wheelchair or scooter for longer distances, to save energy.",
+                "TENS machines, used as advised by a clinician.",
+                "Optional wearables that record trends you may choose to discuss with a clinician.",
+            ]),
+        ],
+        "check": [
+            "Does it save energy, or cost energy to use and maintain?",
+            "Can you turn off goals, streaks and prompts to do more?",
+            "Will it work on your worst days, not just your better ones?",
+            "Who sees the health data it collects?",
+        ],
+        "steps": [
+            ("Notice your energy", "For a week, note which tasks drain you most and when you have most energy."),
+            ("Protect one rest", "Schedule one rest period each day and treat it as fixed."),
+            ("Remove one trip", "Move one regular errand online or have it delivered."),
+        ],
+        "helpers": [
+            ("GP or specialist clinic", "Can investigate symptoms, manage medication and refer to services."),
+            ("Pain management or fatigue service", "Can teach pacing and coping strategies tailored to your condition."),
+            ("Occupational therapist", "Can help you plan activity and adapt tasks to save energy."),
+        ],
+        "note": "Wearables do not diagnose conditions. Tracking is optional, and no app should pressure you to exercise, push through symptoms, or meet someone else's targets.",
+    },
+    {
+        "slug": "hips-legs-and-feet",
+        "anchor": "legs",
+        "title": "Hips, knees, legs, and feet",
+        "short": "Hips, legs & feet",
+        "description": "Mobility aids, orthoses, prostheses and travel planning for balance, walking and endurance.",
+        "intro": [
+            "Limb loss, arthritis, joint replacement, foot drop, neuropathy and other conditions can change balance, walking or endurance. People may use different supports on different days, or in different places.",
+            "Using an aid is a way to access life, not a failure to manage alone. The right aid can mean going further, with less pain and fewer falls.",
+        ],
+        "involves": [
+            ("Balance", "Uneven ground, stairs, crowds and turning quickly may increase the risk of falling."),
+            ("Distance and endurance", "Walking far, or standing in queues, may cause pain or exhaustion."),
+            ("Stairs and steps", "Getting into buildings, vehicles or upstairs may need alternatives."),
+            ("Footwear and fit", "Shoes, orthoses and prosthetic sockets need to fit well to stay comfortable."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Fall detection on some phones and watches, with emergency contacts set up.",
+                "Maps and transport apps with step-free route options, where available.",
+                "Ride-booking and transport apps that let you request accessible vehicles or assistance.",
+                "Voice assistants to call someone without reaching the phone.",
+            ]),
+            ("Low-tech and everyday", [
+                "Walking sticks, crutches, frames and rollators with seats.",
+                "Stair rails on both sides, and good lighting on stairs.",
+                "Removing trip hazards like loose rugs and trailing cables.",
+                "Supportive footwear and long-handled sponges or sock aids.",
+            ]),
+            ("Specialist options", [
+                "Ankle-foot orthoses (AFOs) and custom insoles.",
+                "Prostheses, including activity-specific or microprocessor knees.",
+                "Wheelchairs or scooters for longer distances.",
+                "Stairlifts, through-floor lifts and level-access showers.",
+            ]),
+        ],
+        "check": [
+            "Has the aid been set to the right height or fitted by someone qualified?",
+            "Will it work on the surfaces, slopes and stairs you actually face?",
+            "Can it fold or fit into your car or onto public transport?",
+            "Who contacts help after a fall alert, and do they know what to do?",
+        ],
+        "steps": [
+            ("Check one route", "Walk through your home and note anything that could cause a trip or fall."),
+            ("Set up an alert", "If your phone or watch has fall detection, turn it on and add an emergency contact."),
+            ("Try an aid for distance", "Borrow or hire a rollator or wheelchair for a longer outing to see if it saves energy."),
+        ],
+        "helpers": [
+            ("Physiotherapist", "Can assess walking and balance, and recommend and adjust aids."),
+            ("Orthotist or prosthetist", "Can make and fit orthoses and prostheses."),
+            ("Occupational therapist", "Can advise on home adaptations like rails, stairlifts and bathroom changes."),
+        ],
+        "note": "Fall alerts can miss a fall or trigger by mistake. Battery, signal, setup and available responders affect whether help can be reached.",
+    },
+]
+
+PREFS = """<details class="preferences container" id="preferences"><summary>Reading preferences</summary><div class="preferences-body"><p class="muted">Choose what feels comfortable. Settings are shared with every Waythrough page and saved on this browser when storage is available.</p><noscript><p>These optional controls need JavaScript. All reading content works without it.</p></noscript>
+<div class="preference-grid"><fieldset><legend>Color theme</legend><div class="control-row"><button type="button" data-theme-choice="light" aria-pressed="false" disabled>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false" disabled>Dark</button><button type="button" data-theme-choice="system" aria-pressed="true" disabled>Device</button></div></fieldset>
+<fieldset><legend>Text size · 100–150%</legend><div class="control-row"><button type="button" id="font-decrease" aria-label="Decrease text size" disabled>A−</button><span id="font-value">100%</span><button type="button" id="font-increase" aria-label="Increase text size" disabled>A+</button><button type="button" id="font-reset" disabled>Reset size</button></div></fieldset>
+<fieldset><legend>Reading comfort</legend><div class="control-row"><button type="button" id="contrast" aria-pressed="false" disabled>High contrast</button><button type="button" id="motion" aria-pressed="false" disabled>Reduce motion</button><button type="button" id="spacing" aria-pressed="false" disabled>Comfortable spacing</button></div></fieldset></div>
+<p class="status" id="preference-status" role="status" aria-live="polite" aria-atomic="true">A quiet page by design: no animated backgrounds, flashing, or automatic media.</p></div></details>"""
+
+FOOTER = """<footer><div class="container footer-inner"><div><div class="brand-name">waythrough <span class="muted">/</span> <small>by OCXLY Group</small></div><p>Educational information, not medical advice. This guide does not diagnose, treat, or recommend a particular device for an individual. For clinical questions or equipment fitting, seek an appropriately qualified professional.</p></div><nav aria-label="OCXLY Group websites"><a href="https://ocxly.com">OCXLY.com ↗</a><a href="https://ocxly.org">OCXLY.org ↗</a></nav></div></footer>"""
+
+# Applied before first paint so saved theme/contrast don't flash.
+EARLY = """<script>try{var p=JSON.parse(localStorage.getItem("waythrough-reading-preferences-v1")||"null");if(p){var r=document.documentElement;if(p.theme==="light"||p.theme==="dark")r.setAttribute("data-theme",p.theme);if(p.contrast===true)r.setAttribute("data-contrast","true");if(Number.isFinite(p.font))r.style.setProperty("--scale",Math.min(150,Math.max(100,p.font))+"%");}}catch(e){}</script>"""
+
+
+def e(t):
+    return escape(t, quote=False)
+
+
+def page(i, t):
+    n = f"{i + 1:02d}"
+    prev_t = TOPICS[i - 1] if i > 0 else None
+    next_t = TOPICS[i + 1] if i + 1 < len(TOPICS) else None
+    involves = "".join(f'<article class="value"><h3>{e(h)}</h3><p>{e(p)}</p></article>' for h, p in t["involves"])
+    tools = "".join(
+        f'<div class="tool-card"><h4>{e(h)}</h4><ul>' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul></div>"
+        for h, items in t["tools"]
+    )
+    check = "".join(f"<li>{e(x)}</li>" for x in t["check"])
+    steps = "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["steps"])
+    helpers = "".join(f'<div class="helper"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["helpers"])
+    intro = "".join(f'<p class="lead">{e(p)}</p>' for p in t["intro"])
+    pager = '<nav class="pager container" aria-label="Topic navigation">'
+    if prev_t:
+        pager += f'<a class="prev" href="/topics/{prev_t["slug"]}"><small>← Previous · {TOPICS.index(prev_t) + 1:02d}</small>{e(prev_t["title"])}</a>'
+    else:
+        pager += '<a class="prev" href="/#tools"><small>← Back</small>All topics</a>'
+    if next_t:
+        pager += f'<a class="next" href="/topics/{next_t["slug"]}"><small>Next · {TOPICS.index(next_t) + 1:02d} →</small>{e(next_t["title"])}</a>'
+    else:
+        pager += '<a class="next" href="/#getting-started"><small>Next →</small>Getting started</a>'
+    pager += "</nav>"
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="{escape(t['description'])}">
+<title>{e(t['title'])} · Waythrough</title>
+<link rel="stylesheet" href="/waythrough.css">
+{EARLY}
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="container header-inner">
+<a class="brand" href="/" aria-label="Waythrough by OCXLY Group, home"><span class="brand-symbol" aria-hidden="true">↗</span><span><span class="brand-name">waythrough</span><small>BY OCXLY GROUP</small></span></a>
+<nav aria-label="Main navigation"><a href="/">Home</a><a href="/#tools">All topics</a><a href="#preferences">Reading preferences</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="page-hero container" aria-labelledby="page-title">
+<p class="breadcrumb"><a href="/#tools">All topics</a> / Topic {n}</p>
+<p class="eyebrow">An everyday field guide</p>
+<span class="number" aria-hidden="true">{n}</span>
+<h1 id="page-title">{e(t['title'])}</h1>
+{intro}
+<nav class="chips" aria-label="On this page"><a class="chip" href="#involves">What it can involve</a><a class="chip" href="#tools">Tools to explore</a><a class="chip" href="#choose">Before you choose</a><a class="chip" href="#start">Try one thing</a><a class="chip" href="#help">Who can help</a></nav>
+</section>
+{PREFS}
+<section class="container page-section" id="involves" tabindex="-1" aria-labelledby="involves-title">
+<h2 id="involves-title">What it can involve</h2>
+<p>Everyone's experience is different. You might recognise some of these, all of them, or none.</p>
+<div class="cards">{involves}</div>
+</section>
+<section class="container page-section" id="tools" tabindex="-1" aria-labelledby="tools-title">
+<h2 id="tools-title">Tools to explore</h2>
+<p>Start with what you already have. Feature names vary by device and software version.</p>
+<div class="tool-grid">{tools}</div>
+</section>
+<section class="container page-section" id="choose" tabindex="-1" aria-labelledby="choose-title">
+<h2 id="choose-title">Before you choose</h2>
+<ul class="checklist">{check}</ul>
+<p class="note">Costs, availability, compatibility, and suitability vary. Before paying, check trial options, ongoing fees, privacy settings, repair support, and whether a tool works with what you already use. A simple or free option may be the best fit.</p>
+</section>
+<section class="container page-section start" id="start" tabindex="-1" aria-labelledby="start-title">
+<p class="eyebrow">Start small. Stay in charge.</p>
+<h2 id="start-title">Try one thing</h2>
+<ol class="steps">{steps}</ol>
+</section>
+<section class="container page-section" id="help" tabindex="-1" aria-labelledby="help-title">
+<h2 id="help-title">Who can help</h2>
+<p>Support is optional and on your terms. Names and availability of services vary by country and region.</p>
+<div class="helpers">{helpers}</div>
+<p class="note" style="margin-top:2rem">{e(t['note'])}</p>
+</section>
+{pager}
+</main>
+{FOOTER}
+<script src="/waythrough.js"></script>
+</body>
+</html>
+"""
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for i, t in enumerate(TOPICS):
+        (OUT / f"{t['slug']}.html").write_text(page(i, t), encoding="utf-8")
+        print(f"topics/{t['slug']}.html")
+
+
+if __name__ == "__main__":
+    main()
