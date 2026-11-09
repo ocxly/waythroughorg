@@ -1,42 +1,191 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Waythrough</title>
-  <meta name="description" content="Waythrough: guides for finding your way through learning and life.">
-  <link rel="stylesheet" href="/styles.css">
-  <style>
-    a.card { display: block; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
-    a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
-    .card h3 { color: var(--accent); }
-    .lede { font-size: 1.15rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Waythrough by OCXLY Group. Explore everyday accessibility tools for different bodies, minds, and ways of living.">
+<title>Waythrough — Your way through. Your power within.</title>
+<style>
+:root{color-scheme:dark;--background:#06122b;--surface:#101e38;--raised:#152640;--text:#f3f7ff;--muted:#b8c3e3;--cyan:#26e6ff;--lavender:#b9a7ff;--line:#50617d;--button-ink:#06122b;--shadow:0 24px 70px #0003;--scale:100%;font-size:var(--scale)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--background:#f4f7ff;--surface:#fff;--raised:#e9effa;--text:#10213a;--muted:#465571;--cyan:#006779;--lavender:#6242ae;--line:#8391aa;--button-ink:#fff;--shadow:0 24px 70px #1231}}
+:root[data-theme="light"]{color-scheme:light;--background:#f4f7ff;--surface:#fff;--raised:#e9effa;--text:#10213a;--muted:#465571;--cyan:#006779;--lavender:#6242ae;--line:#8391aa;--button-ink:#fff;--shadow:0 24px 70px #1231}
+:root[data-contrast="true"]{--background:#000;--surface:#000;--raised:#101010;--text:#fff;--muted:#fff;--cyan:#6ff3ff;--lavender:#dacfff;--line:#fff;--button-ink:#000}
+:root[data-theme="light"][data-contrast="true"]{--background:#fff;--surface:#fff;--raised:#fff;--text:#000;--muted:#000;--cyan:#004457;--lavender:#412078;--line:#000;--button-ink:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;font-size:1rem;line-height:1.7}
+a{color:var(--cyan);text-underline-offset:.25em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.15em}
+button{font:inherit;cursor:pointer}
+button,a{touch-action:manipulation}
+button,.button,.chip{min-height:44px}
+button{color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:.6rem;padding:.55rem .85rem}
+button[aria-pressed="true"]{background:var(--cyan);color:var(--button-ink);border-color:var(--cyan)}
+button:disabled{cursor:default;border-style:dashed}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}
+[tabindex="-1"]:focus{outline:3px solid var(--cyan);outline-offset:7px}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.4vw,4.7rem);font-weight:700;margin-bottom:1.8rem}
+h2{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:650}
+h3{font-size:1.25rem;letter-spacing:-.015em}
+p{max-width:72ch;margin-bottom:1rem}
+small{font-size:.875rem}
+.container{width:min(100% - 3rem,76rem);margin-inline:auto}
+.skip{position:absolute;left:1rem;top:1rem;transform:translateY(-180%);z-index:10;padding:.75rem 1rem;background:var(--surface)}
+.skip:focus{transform:none}
+header{border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.4rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.8rem;color:var(--text);text-decoration:none;min-height:44px}
+.brand-symbol{width:2.5rem;height:2.5rem;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:1.5rem}
+.brand-name{font-size:1.4rem;font-weight:700;letter-spacing:-.05em}
+.brand small{display:block;line-height:1.3;font-size:.65rem;letter-spacing:.14em;color:var(--muted)}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;color:var(--text)}
+.eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:650;color:var(--cyan);margin-bottom:1.6rem}
+.eyebrow::before{content:"";display:inline-block;width:.45rem;height:.45rem;background:currentColor;border-radius:50%;margin-right:.65rem}
+.hero{position:relative;padding-block:5.5rem 3.5rem}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:2.5rem}
+.hero h1 span{color:var(--lavender)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:49ch}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:2rem}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:1rem;padding:.8rem 1.2rem;border:1px solid var(--line);border-radius:.6rem;text-decoration:none;font-weight:600}
+.button.primary{background:var(--cyan);border-color:var(--cyan);color:var(--button-ink)}
+.button.secondary{color:var(--text)}
+.art{position:relative;isolation:isolate;aspect-ratio:1;display:grid;place-items:center}
+.art::before{content:"";position:absolute;inset:4%;z-index:-1;background:radial-gradient(ellipse at 25% 65%,#26e6ff26,transparent 60%),radial-gradient(ellipse at 75% 30%,#b9a7ff35,transparent 65%);filter:blur(25px);border-radius:50%}
+.art svg{width:100%;height:auto;color:var(--cyan)}
+.art-caption{text-align:center;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.section-rule{border-top:1px solid var(--line)}
+.preferences{padding:1.7rem;border:1px solid var(--line);border-radius:1rem;background:var(--surface);margin-block:1rem 4rem}
+.preferences h2{font-size:1.25rem;margin-bottom:.5rem}
+.muted{color:var(--muted)}
+.preferences p{font-size:.9rem}
+.preference-grid{display:flex;flex-wrap:wrap;gap:1.3rem 2rem}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{font-weight:600;font-size:.85rem;margin-bottom:.6rem}
+.control-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+#font-value{min-width:3.5rem;text-align:center}
+.status{margin:1rem 0 0;min-height:1.7em;font-size:.85rem;color:var(--muted)}
+.intro-band{display:grid;grid-template-columns:1fr 1.25fr;gap:3rem;padding-block:3rem 4rem}
+.intro-band p{color:var(--muted);font-size:1.1rem}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-block:1.5rem}
+.value{border-top:2px solid var(--lavender);padding:1.3rem 0}
+.value h3{font-size:1.1rem}
+.value p{font-size:.95rem;color:var(--muted)}
+.note{padding:1rem 1.3rem;border-left:3px solid var(--lavender);background:var(--surface);color:var(--muted);max-width:none}
+.section-heading{display:flex;justify-content:space-between;gap:2rem;align-items:end;margin-bottom:2rem}
+.section-heading p{max-width:43ch;color:var(--muted)}
+.topics{padding-block:4rem 2rem}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0 3rem}
+.chip{display:inline-flex;align-items:center;gap:.7rem;border:1px solid var(--line);padding:.6rem .9rem;border-radius:2rem;text-decoration:none;color:var(--text);font-size:.9rem;background:var(--surface)}
+.chip span{color:var(--cyan);font-size:.75rem}
+.curriculum{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem}
+.topic{display:grid;grid-template-columns:4.5rem 1.1fr 1fr;gap:1.8rem;padding:2rem;border:1px solid var(--line);border-radius:1rem;background:linear-gradient(135deg,#ffffff08,transparent);box-shadow:var(--shadow);scroll-margin-top:1.5rem}
+.number{font-size:2.5rem;font-weight:300;line-height:1.2;color:var(--lavender);letter-spacing:-.06em}
+.topic h3{font-size:1.5rem}
+.topic-copy,.tool-card{background:var(--surface);border-radius:.65rem;padding:1.3rem}
+.topic-copy p{color:var(--muted);margin-bottom:0}
+.tool-card{border:1px solid var(--line)}
+.tool-card h4{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--cyan);margin:0 0 1rem}
+.tool-card ul{padding-left:1.2rem;margin:0}
+.tool-card li+li{margin-top:.6rem}
+.tool-card p{margin:1rem 0 0;font-size:.9rem;color:var(--muted)}
+.start{padding-block:5rem}
+.steps{list-style:none;padding:0;margin:2rem 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:step}
+.steps li{padding:1.7rem;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;counter-increment:step}
+.steps li::before{content:"0" counter(step);display:block;color:var(--cyan);margin-bottom:1.5rem;font-size:.85rem}
+.steps p{color:var(--muted)}
+.closing{position:relative;padding:3rem;border:1px solid var(--line);border-radius:1.2rem;background:var(--surface);margin-bottom:4rem}
+.closing h2{max-width:22ch}
+.closing p{color:var(--muted)}
+.accessibility{padding-block:2rem;border-top:1px solid var(--line)}
+.accessibility h2{font-size:1.15rem}
+.accessibility p{font-size:.9rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:2rem}
+.footer-inner{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer p{font-size:.85rem;color:var(--muted);max-width:58ch;margin:.8rem 0}
+footer nav a{color:var(--cyan)}
+[data-spacing="true"] body{line-height:1.95;letter-spacing:.025em;word-spacing:.08em}
+[data-spacing="true"] p{margin-bottom:1.6rem}
+[data-spacing="true"] h1,[data-spacing="true"] h2,[data-spacing="true"] h3{line-height:1.35;letter-spacing:.015em}
+@media(max-width:950px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:3rem}.art{max-width:26rem;margin:auto;width:100%}.intro-band{grid-template-columns:1fr;gap:1rem}.topic{grid-template-columns:3rem 1fr;gap:1rem}.tool-card{grid-column:2}.values{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.section-heading{display:block}}
+@media(max-width:550px){.container{width:calc(100% - 2rem)}nav{gap:.9rem}.header-inner{padding-block:1rem}.hero{padding-bottom:2rem}.preferences{padding:1rem}.topic{display:block;padding:1rem}.number{margin-bottom:1rem}.topic-copy{padding:1rem;margin-bottom:1rem}.tool-card{padding:1rem}.values{grid-template-columns:1fr}.closing{padding:1.5rem}.actions{align-items:stretch;flex-direction:column}.art{max-width:22rem}.start{padding-block:3rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+[data-motion="true"] *,[data-motion="true"] *::before,[data-motion="true"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(forced-colors:active){.art::before{display:none}.topic,.preferences,.closing,.steps li,.tool-card,.chip,.button,button{border:1px solid CanvasText}.number,.eyebrow,.tool-card h4{color:CanvasText}button[aria-pressed="true"]{outline:2px solid Highlight}.art svg{color:CanvasText}:focus-visible{outline-color:Highlight}}
+@media print{:root{--background:#fff;--surface:#fff;--raised:#fff;--text:#000;--muted:#222;--cyan:#000;--lavender:#222;--line:#888;font-size:100%!important}body{font-size:11pt}.container{width:100%}.skip,header nav,.preferences,.art,.art-caption,.actions,.chips,footer nav{display:none!important}.hero,.start,.topics,.intro-band{padding-block:1rem}.hero-grid,.intro-band,.topic,.steps,.values{display:block}.topic,.steps li,.value{break-inside:avoid;box-shadow:none;margin-bottom:1rem}.topic{padding:1rem}.number{font-size:1.3rem}.topic-copy,.tool-card{padding:.6rem}.closing{padding:1rem;margin-bottom:1rem}a{color:#000;text-decoration:underline}h1{font-size:30pt}h2{font-size:22pt}.section-heading{display:block}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Waythrough</h1>
-    <p class="lede">Short, practical guides for finding your way through.</p>
-
-    <h2>Explore</h2>
-    <nav class="grid">
-      <a class="card" href="/waythrough-mind-and-learning.html">
-        <h3>Mind &amp; Learning →</h3>
-        <p>How the mind learns, and five habits that make learning stick.</p>
-      </a>
-      <a class="card" href="/waythrough-focus-and-productivity.html">
-        <h3>Focus &amp; Productivity →</h3>
-        <p>How attention works, and five habits for deep, distraction-free work.</p>
-      </a>
-      <a class="card" href="/waythrough-sleep-and-rest.html">
-        <h3>Sleep &amp; Rest →</h3>
-        <p>Why sleep matters, and habits for better nights and real rest.</p>
-      </a>
-    </nav>
-
-    <footer>
-      <p>Waythrough</p>
-    </footer>
-  </main>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="container header-inner">
+<a class="brand" href="#main" aria-label="Waythrough by OCXLY Group, introduction"><span class="brand-symbol" aria-hidden="true">↗</span><span><span class="brand-name">waythrough</span><small>BY OCXLY GROUP</small></span></a>
+<nav aria-label="Main navigation"><a href="#everyday-superpowers">Our perspective</a><a href="#tools">Explore tools</a><a href="#preferences">Reading preferences</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero container" aria-labelledby="hero-title"><div class="hero-grid"><div>
+<p class="eyebrow">Different people. Everyday possibilities.</p><h1 id="hero-title">Your way through.<br><span>Your power within.</span></h1>
+<p class="lead">There is no single way to think, move, communicate, or experience the world. There should be more than one way to get through your day, too.</p>
+<p class="lead">Waythrough explores technology that adapts to people—not the other way around. Small adjustments. Useful tools. More room to live on your terms.</p>
+<div class="actions"><a class="button primary" href="#tools">Find your everyday tools <span aria-hidden="true">↗</span></a><a class="button secondary" href="#preferences">Make this page yours</a></div>
+</div><div><div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="core"><stop stop-color="#26e6ff" stop-opacity=".25"/><stop offset="1" stop-color="#26e6ff" stop-opacity="0"/></radialGradient><linearGradient id="path" x1="100" y1="80" x2="380" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#26e6ff"/><stop offset="1" stop-color="#b9a7ff"/></linearGradient></defs>
+<circle cx="240" cy="240" r="190" stroke="currentColor" stroke-opacity=".18"/><circle cx="240" cy="240" r="153" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 9"/><ellipse cx="240" cy="240" rx="215" ry="82" transform="rotate(-34 240 240)" stroke="currentColor" stroke-opacity=".4"/><ellipse cx="240" cy="240" rx="205" ry="100" transform="rotate(48 240 240)" stroke="#b9a7ff" stroke-opacity=".4"/><path d="M240 27V453M27 240H453" stroke="currentColor" stroke-opacity=".13"/><circle cx="240" cy="240" r="125" fill="url(#core)"/><path d="M239 119L193 191L118 218L180 288L161 367M193 191L240 250L291 190L358 217L303 291L320 367M180 288L240 250L303 291M239 119L291 190M180 288L303 291" stroke="url(#path)" stroke-width="1.5"/><circle cx="239" cy="119" r="21" stroke="url(#path)" stroke-width="1.5"/><circle cx="239" cy="119" r="7" fill="#b9a7ff"/><g fill="#26e6ff"><circle cx="193" cy="191" r="5"/><circle cx="118" cy="218" r="6"/><circle cx="180" cy="288" r="5"/><circle cx="161" cy="367" r="6"/><circle cx="240" cy="250" r="9"/></g><g fill="#b9a7ff"><circle cx="291" cy="190" r="5"/><circle cx="358" cy="217" r="6"/><circle cx="303" cy="291" r="5"/><circle cx="320" cy="367" r="6"/></g><circle cx="240" cy="250" r="24" stroke="currentColor" stroke-opacity=".5"/><g fill="currentColor"><circle cx="80" cy="135" r="3"/><circle cx="399" cy="344" r="3"/><circle cx="348" cy="82" r="3"/><circle cx="84" cy="354" r="2"/><circle cx="415" cy="190" r="2"/></g></svg>
+</div><p class="art-caption">Many capabilities. No single blueprint.</p></div></div></section>
+<section class="preferences container" id="preferences" tabindex="-1" aria-labelledby="preferences-title"><h2 id="preferences-title">Reading preferences</h2><p class="muted">Choose what feels comfortable. Your device’s theme and motion preferences are the starting point. Settings are saved on this browser when storage is available.</p><noscript><p>These optional controls need JavaScript. All reading content and section links work without it; your browser’s zoom and device preferences still work.</p></noscript>
+<div class="preference-grid"><fieldset><legend>Color theme</legend><div class="control-row"><button type="button" data-theme-choice="light" aria-pressed="false" disabled>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false" disabled>Dark</button><button type="button" data-theme-choice="system" aria-pressed="true" disabled>Device</button></div></fieldset>
+<fieldset><legend>Text size · 100–150%</legend><div class="control-row"><button type="button" id="font-decrease" aria-label="Decrease text size" disabled>A−</button><span id="font-value">100%</span><button type="button" id="font-increase" aria-label="Increase text size" disabled>A+</button><button type="button" id="font-reset" disabled>Reset size</button></div></fieldset>
+<fieldset><legend>Reading comfort</legend><div class="control-row"><button type="button" id="contrast" aria-pressed="false" disabled>High contrast</button><button type="button" id="motion" aria-pressed="false" disabled>Reduce motion</button><button type="button" id="spacing" aria-pressed="false" disabled>Comfortable spacing</button></div></fieldset></div>
+<p class="status" id="preference-status" role="status" aria-live="polite" aria-atomic="true">A quiet page by design: no animated backgrounds, flashing, or automatic media.</p></section>
+<section class="container" id="everyday-superpowers" tabindex="-1" aria-labelledby="powers-title"><div class="intro-band section-rule"><div><p class="eyebrow">People first. Possibilities open.</p><h2 id="powers-title">Everyday superpowers</h2></div><div><p>A new approach to an old problem. A clear “this is what I need.” A different perspective that makes something click. Everyday superpowers can be quiet, personal, and wonderfully ordinary.</p><p>They belong to people, not diagnoses. Different ways of thinking, access needs, mobility differences, and sensory experiences are part of human life—not a measure of anyone’s worth.</p></div></div>
+<div class="values"><article class="value"><h3>Creativity</h3><p>Finding another way to write, make, connect, or express what matters to you.</p></article><article class="value"><h3>Adaptability</h3><p>Changing the tool or the plan when your needs change. Rest counts, too.</p></article><article class="value"><h3>Perspective</h3><p>Bringing your own experiences into a world that needs more than one point of view.</p></article><article class="value"><h3>Self-advocacy</h3><p>Naming a need, setting a boundary, or choosing someone to help speak with you.</p></article></div>
+<p class="note">Real barriers exist—in buildings, systems, costs, and attitudes. Disability does not have to come with a special gift. Nobody has to feel extraordinary, stay positive, or overcome everything to deserve support, dignity, and choice.</p></section>
+<section class="container topics" id="tools" tabindex="-1" aria-labelledby="tools-title"><div class="section-heading"><div><p class="eyebrow">An everyday field guide</p><h2 id="tools-title">Different needs.<br>More ways forward.</h2></div><p>Explore from head to toe, or go straight to what matters today. These categories overlap; you never need to fit neatly into one.</p></div>
+<nav class="chips" aria-label="Head-to-toe topics"><a class="chip" href="#mind"><span>01</span> Mind &amp; learning</a><a class="chip" href="#memory"><span>02</span> Memory &amp; neurology</a><a class="chip" href="#vision"><span>03</span> Vision</a><a class="chip" href="#hearing"><span>04</span> Hearing</a><a class="chip" href="#communication"><span>05</span> Communication</a><a class="chip" href="#hands"><span>06</span> Shoulders, arms &amp; hands</a><a class="chip" href="#mobility"><span>07</span> Spine &amp; mobility</a><a class="chip" href="#energy"><span>08</span> Energy &amp; pain</a><a class="chip" href="#legs"><span>09</span> Hips, legs &amp; feet</a></nav>
+<ol class="curriculum" role="list">
+<li><article class="topic" id="mind" tabindex="-1" aria-labelledby="mind-title"><span class="number" aria-hidden="true">01</span><div class="topic-copy"><h3 id="mind-title">Mind and learning</h3><p>ADHD, autism, and dyslexia can shape attention, learning, sensory needs, and executive functioning in different ways. Starting a task, switching activities, or reading a page may call for a different approach. Individual experiences vary.</p></div><div class="tool-card"><h4>Tools to explore</h4><ul><li>Speech-to-text for capturing ideas; text-to-speech for listening to written content.</li><li>Optional focus timers, step lists, and predictable reminders that you control.</li><li>Augmentative and alternative communication (AAC), including symbols or text, for another way to express yourself.</li></ul><p>Keep what helps. A timer that adds pressure is not the right tool for that moment.</p></div></article></li>
+<li><article class="topic" id="memory" tabindex="-1" aria-labelledby="memory-title"><span class="number" aria-hidden="true">02</span><div class="topic-copy"><h3 id="memory-title">Memory and neurological needs</h3><p>Brain injury and memory changes may affect remembering plans, following a sequence, or finding your place in the day. External prompts can make information easier to return to, without relying on memory alone.</p></div><div class="tool-card"><h4>Tools to explore</h4><ul><li>A clear calendar with one place for appointments and plans.</li><li>Stepwise prompts for familiar routines, using words, photos, or audio.</li><li>Medication reminders based on instructions from your clinician or pharmacist.</li></ul><p>Reminders can fail or be dismissed. They do not confirm that a dose was taken and are not a substitute for clinical advice.</p></div></article></li>
+<li><article class="topic" id="vision" tabindex="-1" aria-labelledby="vision-title"><span class="number" aria-hidden="true">03</span><div class="topic-copy"><h3 id="vision-title">Vision</h3><p>Blindness and low vision involve many different experiences. Information can be spoken, enlarged, made more distinct, or read through touch. Good access offers choices rather than assuming everyone uses sight in the same way.</p></div><div class="tool-card"><h4>Tools to explore</h4><ul><li>Screen readers, magnification, and adjustable text and contrast.</li><li>Refreshable braille displays with compatible devices and content.</li><li>Optical character recognition (OCR) for printed text and object-description apps.</li></ul><p>AI descriptions and OCR can be wrong. Do not use them as your sole navigation or safety guide.</p></div></article></li>
+<li><article class="topic" id="hearing" tabindex="-1" aria-labelledby="hearing-title"><span class="number" aria-hidden="true">04</span><div class="topic-copy"><h3 id="hearing-title">Hearing</h3><p>Deaf and hard-of-hearing people have varied languages, identities, and preferences. Access might mean sign language, written information, captions, sound support, or a combination. The person gets to choose.</p></div><div class="tool-card"><h4>Tools to explore</h4><ul><li>Live captions for calls, meetings, and supported media.</li><li>Visual or vibration alerts for notifications and compatible doorbells or alarms.</li><li>Hearing aids or cochlear implants for some people, with individualized professional support.</li></ul><p>Automatic captions can miss words and meaning. They do not replace requested sign-language access or a qualified interpreter.</p></div></article></li>
+<li><article class="topic" id="communication" tabindex="-1" aria-labelledby="communication-title"><span class="number" aria-hidden="true">05</span><div class="topic-copy"><h3 id="communication-title">Speech and communication</h3><p>Aphasia can affect language; dysarthria can affect speech. Nonspeaking people may communicate in many other ways. Communication differences do not indicate intelligence. Allow time, address the person directly, and respect their chosen method.</p></div><div class="tool-card"><h4>Tools to explore</h4><ul><li>AAC such as communication boards, symbol systems, or text-based apps.</li><li>Eye-gaze access or switches for selecting words and messages.</li><li>Text-to-speech and saved phrases for familiar situations.</li></ul><p>A low-tech backup can be useful when a device needs charging or a connection fails.</p></div></article></li>
+<li><article class="topic" id="hands" tabindex="-1" aria-labelledby="hands-title"><span class="number" aria-hidden="true">06</span><div class="topic-copy"><h3 id="hands-title">Shoulders, arms, and hands</h3><p>Limb differences, arthritis, and tremor can affect reach, grip, precision, or comfort. A task should not depend on one particular movement. Changing the input method can open a different route.</p></div><div class="tool-card"><h4>Tools to explore</h4><ul><li>Voice control for navigation, dictation, and supported device commands.</li><li>Switch access, adaptive keyboards, and alternative pointing devices.</li><li>Prosthetics as optional, individualized tools—not a requirement for independence or belonging.</li></ul><p>Fit, positioning, fatigue, and the environment matter as much as a feature list.</p></div></article></li>
+<li><article class="topic" id="mobility" tabindex="-1" aria-labelledby="mobility-title"><span class="number" aria-hidden="true">07</span><div class="topic-copy"><h3 id="mobility-title">Spine and whole-body mobility</h3><p>Spinal cord injury, cerebral palsy, and multiple sclerosis (MS) can affect movement and positioning in varied ways. Mobility support is about comfort, choice, and access—not a hierarchy of how people move.</p></div><div class="tool-card"><h4>Tools to explore</h4><ul><li>Powered wheelchairs and individually selected seating with appropriate assessment.</li><li>Environmental controls for compatible lights, doors, and household devices.</li><li>Accessible route planning that considers step-free entry, lifts, surfaces, and rest stops.</li></ul><p>Map access information can be outdated. Check important details with the venue or transport provider and plan alternatives where possible.</p></div></article></li>
+<li><article class="topic" id="energy" tabindex="-1" aria-labelledby="energy-title"><span class="number" aria-hidden="true">08</span><div class="topic-copy"><h3 id="energy-title">Energy, pain, and internal conditions</h3><p>Chronic pain, fatigue, long COVID, and heart or lung conditions may affect what is manageable from one day to the next. Needs can be substantial even when they are not visible. Rest and remote participation are valid choices.</p></div><div class="tool-card"><h4>Tools to explore</h4><ul><li>Pacing apps or simple notes to plan tasks around your available energy.</li><li>Remote access and smart-home controls that reduce unnecessary effort.</li><li>Optional wearable trends to record observations you may choose to discuss with a clinician.</li></ul><p>Wearables do not diagnose conditions. Tracking is optional, and no app should pressure you to exercise, push through symptoms, or meet someone else’s targets.</p></div></article></li>
+<li><article class="topic" id="legs" tabindex="-1" aria-labelledby="legs-title"><span class="number" aria-hidden="true">09</span><div class="topic-copy"><h3 id="legs-title">Hips, knees, legs, and feet</h3><p>Limb loss, joint conditions, and foot drop can change balance, walking, or endurance. People may use different supports on different days. Using an aid is a way to access life, not a failure to manage alone.</p></div><div class="tool-card"><h4>Tools to explore</h4><ul><li>Mobility aids, orthoses, and adaptive prostheses selected for your needs with appropriate fitting support.</li><li>Accessible transport booking and information about boarding, seating, and assistance.</li><li>Fall-alert features with a clearly understood contact and response plan.</li></ul><p>Fall alerts can miss a fall or trigger by mistake. Battery, signal, setup, and available responders affect whether help can be reached.</p></div></article></li>
+</ol></section>
+<section class="container start" id="getting-started" tabindex="-1" aria-labelledby="start-title"><p class="eyebrow">Start small. Stay in charge.</p><h2 id="start-title">Technology should meet you<br>where you are.</h2><p class="muted">You do not need a complete setup or a perfect plan. Begin with one thing you would like to make easier, and let your own experience guide the next step.</p>
+<ol class="steps"><li><h3>Explore what you already have</h3><p>Open your phone, tablet, or computer’s settings and look for Accessibility. Try options for text, captions, speech, input, or display. Features and names vary by device.</p></li><li><h3>Choose one daily task</h3><p>Reading a message. Remembering an appointment. Turning off a light. Pick something meaningful to you, then look for one setting or tool that could reduce the effort.</p></li><li><h3>Try it on your terms</h3><p>Test one change in a low-pressure situation. Keep, adjust, or undo it. Invite chosen support, an occupational therapist (OT), or an assistive-technology professional if you want help.</p></li></ol>
+<p class="note">Costs, availability, compatibility, and suitability vary. Before paying, check trial options, ongoing fees, privacy settings, repair support, and whether a tool works with what you already use. A simple or free option may be the best fit.</p></section>
+<section class="container closing" aria-labelledby="closing-title"><p class="eyebrow">Your pace. Your choices.</p><h2 id="closing-title">A little less friction.<br>A little more room to be you.</h2><p>Some days a tool makes a difference. Some days you need another person, a changed environment, or space to rest. You do not owe anyone a story of overcoming. You deserve practical support and a say in what happens next.</p><div class="actions"><a class="button primary" href="#tools">Find your everyday tools <span aria-hidden="true">↗</span></a><a class="button secondary" href="#preferences">Make this page yours</a></div></section>
+<section class="container accessibility" aria-labelledby="accessibility-title"><h2 id="accessibility-title">Built for different ways of reading</h2><p>This page is designed with WCAG 2.2 AA accessibility goals in mind, not a certification claim. It uses keyboard-accessible links and controls, visible focus, adjustable reading preferences, and content that remains available without JavaScript. Your browser’s zoom also works. No automatic media or moving background. Print layout available through your browser’s Print command.</p></section>
+</main>
+<footer><div class="container footer-inner"><div><div class="brand-name">waythrough <span class="muted">/</span> <small>by OCXLY Group</small></div><p>Educational information, not medical advice. This guide does not diagnose, treat, or recommend a particular device for an individual. For clinical questions or equipment fitting, seek an appropriately qualified professional.</p></div><nav aria-label="OCXLY Group websites"><a href="https://ocxly.com">OCXLY.com ↗</a><a href="https://ocxly.org">OCXLY.org ↗</a></nav></div></footer>
+<script>
+(function(){
+"use strict";
+const root=document.documentElement;
+const storageKey="waythrough-reading-preferences-v1";
+const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
+let settings={theme:"system",font:100,contrast:false,motion:null,spacing:false};
+let storageAvailable=true;
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||"null");if(saved&&typeof saved==="object"){if(["light","dark","system"].includes(saved.theme))settings.theme=saved.theme;if(Number.isFinite(saved.font))settings.font=Math.min(150,Math.max(100,Math.round(saved.font/10)*10));["contrast","spacing"].forEach(function(key){if(typeof saved[key]==="boolean")settings[key]=saved[key];});if(typeof saved.motion==="boolean")settings.motion=saved.motion;}}catch(error){storageAvailable=false;}
+const status=document.getElementById("preference-status"),decrease=document.getElementById("font-decrease"),increase=document.getElementById("font-increase"),contrast=document.getElementById("contrast"),motion=document.getElementById("motion"),spacing=document.getElementById("spacing");
+function effectiveMotion(){return motionQuery.matches||settings.motion===true;}
+function apply(){if(settings.theme==="system")root.removeAttribute("data-theme");else root.setAttribute("data-theme",settings.theme);root.style.setProperty("--scale",settings.font+"%");root.setAttribute("data-contrast",String(settings.contrast));root.setAttribute("data-motion",String(effectiveMotion()));root.setAttribute("data-spacing",String(settings.spacing));document.querySelectorAll("[data-theme-choice]").forEach(function(button){button.setAttribute("aria-pressed",String(button.dataset.themeChoice===settings.theme));});contrast.setAttribute("aria-pressed",String(settings.contrast));motion.setAttribute("aria-pressed",String(effectiveMotion()));spacing.setAttribute("aria-pressed",String(settings.spacing));document.getElementById("font-value").textContent=settings.font+"%";decrease.disabled=settings.font<=100;increase.disabled=settings.font>=150;}
+function persist(message){try{localStorage.setItem(storageKey,JSON.stringify(settings));storageAvailable=true;}catch(error){storageAvailable=false;}status.textContent=message+(storageAvailable?" Saved in this browser.":" Applied for this visit; browser storage is unavailable.");}
+document.querySelectorAll(".preferences button").forEach(function(button){button.disabled=false;});
+document.querySelectorAll("[data-theme-choice]").forEach(function(button){button.addEventListener("click",function(){settings.theme=button.dataset.themeChoice;apply();persist(settings.theme==="system"?"Following your device theme.":button.textContent+" theme selected.");});});
+decrease.addEventListener("click",function(){settings.font=Math.max(100,settings.font-10);apply();persist("Text size "+settings.font+" percent.");});
+increase.addEventListener("click",function(){settings.font=Math.min(150,settings.font+10);apply();persist("Text size "+settings.font+" percent.");});
+document.getElementById("font-reset").addEventListener("click",function(){settings.font=100;apply();persist("Text size reset to 100 percent.");});
+contrast.addEventListener("click",function(){settings.contrast=!settings.contrast;apply();persist("High contrast "+(settings.contrast?"on.":"off."));});
+spacing.addEventListener("click",function(){settings.spacing=!settings.spacing;apply();persist("Comfortable spacing "+(settings.spacing?"on.":"off."));});
+motion.addEventListener("click",function(){if(motionQuery.matches){status.textContent="Reduced motion stays on to respect your device preference. This page has no animated background.";return;}settings.motion=!effectiveMotion();apply();persist("Reduced motion "+(effectiveMotion()?"on.":"off. The page still has no decorative animation."));});
+if(motionQuery.addEventListener)motionQuery.addEventListener("change",function(){apply();status.textContent="Motion preference updated to respect your device settings.";});
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor){anchor.addEventListener("click",function(){const target=document.getElementById(anchor.getAttribute("href").slice(1));if(target){if(!target.hasAttribute("tabindex"))target.setAttribute("tabindex","-1");target.focus({preventScroll:true});}});});
+apply();if(!storageAvailable)status.textContent="Reading controls are ready. Browser storage is unavailable; changes apply for this visit.";
+})();
+</script>
 </body>
 </html>
