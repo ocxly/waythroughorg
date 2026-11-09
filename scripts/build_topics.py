@@ -31,16 +31,16 @@ TOPICS = [
                 "Text-to-speech to listen to web pages, documents and messages (often called Spoken Content, Select to Speak or Read Aloud).",
                 "Dictation and speech-to-text to capture ideas without typing.",
                 "Focus modes and notification controls to quiet interruptions on your terms.",
-                "Reader views that strip clutter from web pages, with adjustable font, spacing and colours.",
+                "Reader views that strip clutter from web pages, with adjustable font, spacing and colors.",
             ]),
             ("Low-tech and everyday", [
                 "Visual checklists, sticky notes or a whiteboard for steps you can see at a glance.",
                 "Noise-reducing headphones, ear defenders or sunglasses for sensory comfort.",
                 "Body doubling: working alongside someone, in person or online, for gentle structure.",
-                "Coloured overlays or tinted paper, if they feel more comfortable to read from.",
+                "Colored overlays or tinted paper, if they feel more comfortable to read from.",
             ]),
             ("Specialist options", [
-                "Mind-mapping and visual planning software for organising ideas.",
+                "Mind-mapping and visual planning software for organizing ideas.",
                 "Dyslexia-friendly reading and writing tools with word prediction and spell support.",
                 "Augmentative and alternative communication (AAC) for times when speaking is hard or not possible.",
                 "Visual timers that show time passing, used only if they reduce pressure rather than add it.",
@@ -132,7 +132,7 @@ TOPICS = [
             ("Reading", "Print, screens, labels and signs may need to be larger, higher contrast, spoken or in braille."),
             ("Getting around", "Steps, kerbs, obstacles and unfamiliar places may need different cues."),
             ("Light and glare", "Bright light, dim rooms or reflections can make a big difference to what's visible."),
-            ("Recognising things", "Faces, colours, money or packaging may be identified through other means."),
+            ("Recognising things", "Faces, colors, money or packaging may be identified through other means."),
         ],
         "tools": [
             ("Already on many devices", [
@@ -221,7 +221,7 @@ TOPICS = [
         ],
         "helpers": [
             ("Audiologist", "Can test hearing and fit and adjust hearing aids or other devices."),
-            ("Deaf-led organisations", "Can connect you with sign-language classes, community and advocacy."),
+            ("Deaf-led organizations", "Can connect you with sign-language classes, community and advocacy."),
             ("Interpreting and captioning services", "Can provide qualified interpreters and human captioners for events and appointments."),
         ],
         "note": "Automatic captions can miss words and meaning. They do not replace requested sign-language access or a qualified interpreter.",
@@ -313,7 +313,7 @@ TOPICS = [
                 "Switch access to control devices with one or two simple movements.",
                 "Adaptive keyboards, keyguards, trackballs and head or mouth pointers.",
                 "Arm supports and mounts for phones and tablets.",
-                "Prosthetics as optional, individualised tools, not a requirement for independence or belonging.",
+                "Prosthetics as optional, individualized tools, not a requirement for independence or belonging.",
             ]),
         ],
         "check": [
@@ -436,7 +436,7 @@ TOPICS = [
             ("Remove one trip", "Move one regular errand online or have it delivered."),
         ],
         "helpers": [
-            ("GP or specialist clinic", "Can investigate symptoms, manage medication and refer to services."),
+            ("Doctor or specialist clinic", "Can investigate symptoms, manage medication and refer to services."),
             ("Pain management or fatigue service", "Can teach pacing and coping strategies tailored to your condition."),
             ("Occupational therapist", "Can help you plan activity and adapt tasks to save energy."),
         ],
@@ -567,7 +567,7 @@ def page(i, t):
 {PREFS}
 <section class="container page-section" id="involves" tabindex="-1" aria-labelledby="involves-title">
 <h2 id="involves-title">What it can involve</h2>
-<p>Everyone's experience is different. You might recognise some of these, all of them, or none.</p>
+<p>Everyone's experience is different. You might recognize some of these, all of them, or none.</p>
 <div class="cards">{involves}</div>
 </section>
 <section class="container page-section" id="tools" tabindex="-1" aria-labelledby="tools-title">
