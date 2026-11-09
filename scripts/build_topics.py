@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the nine Waythrough topic pages into public/topics/.
+"""Generate the nine Waythrough topic pages into public/topics/, plus public/sitemap.xml.
 
 Edit the TOPICS data below, then run:  python3 scripts/build_topics.py
 Shared look and behaviour come from public/waythrough.css and public/waythrough.js.
@@ -7,7 +7,9 @@ Shared look and behaviour come from public/waythrough.css and public/waythrough.
 from html import escape
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "public" / "topics"
+SITE = "https://waythrough.ocxly.org"
+PUBLIC = Path(__file__).resolve().parent.parent / "public"
+OUT = PUBLIC / "topics"
 
 TOPICS = [
     {
@@ -618,11 +620,32 @@ def page(i, t):
 """
 
 
+def write_sitemap():
+    urls = [f"{SITE}/"] + [f"{SITE}/topics/{t['slug']}" for t in TOPICS]
+    body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
+    (PUBLIC / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{body}</urlset>\n",
+        encoding="utf-8",
+    )
+    print(f"sitemap.xml ({len(urls)} URLs)")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    keep = set()
     for i, t in enumerate(TOPICS):
-        (OUT / f"{t['slug']}.html").write_text(page(i, t), encoding="utf-8")
-        print(f"topics/{t['slug']}.html")
+        name = f"{t['slug']}.html"
+        (OUT / name).write_text(page(i, t), encoding="utf-8")
+        keep.add(name)
+        print(f"topics/{name}")
+    # Remove pages for topics that were renamed or deleted
+    for old in OUT.glob("*.html"):
+        if old.name not in keep:
+            old.unlink()
+            print(f"removed topics/{old.name}")
+    write_sitemap()
 
 
 if __name__ == "__main__":
