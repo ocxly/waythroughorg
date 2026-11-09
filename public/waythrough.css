@@ -140,3 +140,11 @@ details.preferences .preferences-body{padding:1.3rem 1.7rem}
 @media(max-width:550px){details.preferences>summary,details.preferences .preferences-body{padding-inline:1rem}.page-hero{padding-top:2rem}}
 @media(forced-colors:active){.helper,.pager a{border:1px solid CanvasText}}
 @media print{details.preferences,.pager,.breadcrumb{display:none!important}.tool-grid,.cards,.helpers{display:block}.helper,.tool-card{margin-bottom:.8rem;break-inside:avoid}}
+
+/* ---- Logo images ---- */
+.brand-icon{width:3rem;height:3rem;border-radius:.7rem;flex:none}
+.print-logo{display:none}
+.footer-brand{display:flex;gap:1.2rem;align-items:flex-start}
+.footer-badge{width:5.5rem;height:auto;flex:none}
+@media(max-width:550px){.footer-badge{width:4.5rem}}
+@media print{.brand-icon,.brand>span{display:none!important}.print-logo{display:block;width:16rem;height:auto}.footer-badge{display:none}}

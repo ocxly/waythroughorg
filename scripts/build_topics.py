@@ -504,7 +504,7 @@ PREFS = """<details class="preferences container" id="preferences"><summary>Read
 <fieldset><legend>Reading comfort</legend><div class="control-row"><button type="button" id="contrast" aria-pressed="false" disabled>High contrast</button><button type="button" id="motion" aria-pressed="false" disabled>Reduce motion</button><button type="button" id="spacing" aria-pressed="false" disabled>Comfortable spacing</button></div></fieldset></div>
 <p class="status" id="preference-status" role="status" aria-live="polite" aria-atomic="true">A quiet page by design: no animated backgrounds, flashing, or automatic media.</p></div></details>"""
 
-FOOTER = """<footer><div class="container footer-inner"><div><div class="brand-name">waythrough <span class="muted">/</span> <small>by OCXLY Group</small></div><p>Educational information, not medical advice. This guide does not diagnose, treat, or recommend a particular device for an individual. For clinical questions or equipment fitting, seek an appropriately qualified professional.</p></div><nav aria-label="OCXLY Group websites"><a href="https://ocxly.com">OCXLY.com ↗</a><a href="https://ocxly.org">OCXLY.org ↗</a></nav></div></footer>"""
+FOOTER = """<footer><div class="container footer-inner"><div class="footer-brand"><img class="footer-badge" src="/images/waythrough-badge.png" alt="Waythrough by OCXLY Group: your way through, your power within" width="600" height="600" loading="lazy"><div><div class="brand-name">waythrough <span class="muted">/</span> <small>by OCXLY Group</small></div><p>Educational information, not medical advice. This guide does not diagnose, treat, or recommend a particular device for an individual. For clinical questions or equipment fitting, seek an appropriately qualified professional.</p></div></div><nav aria-label="OCXLY Group websites"><a href="https://ocxly.com">OCXLY.com ↗</a><a href="https://ocxly.org">OCXLY.org ↗</a></nav></div></footer>"""
 
 # Applied before first paint so saved theme/contrast don't flash.
 EARLY = """<script>try{var p=JSON.parse(localStorage.getItem("waythrough-reading-preferences-v1")||"null");if(p){var r=document.documentElement;if(p.theme==="light"||p.theme==="dark")r.setAttribute("data-theme",p.theme);if(p.contrast===true)r.setAttribute("data-contrast","true");if(Number.isFinite(p.font))r.style.setProperty("--scale",Math.min(150,Math.max(100,p.font))+"%");}}catch(e){}</script>"""
@@ -546,13 +546,17 @@ def page(i, t):
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="{escape(t['description'])}">
 <title>{e(t['title'])} · Waythrough</title>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/images/waythrough-icon.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#012753">
 <link rel="stylesheet" href="/waythrough.css">
 {EARLY}
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header><div class="container header-inner">
-<a class="brand" href="/" aria-label="Waythrough by OCXLY Group, home"><span class="brand-symbol" aria-hidden="true">↗</span><span><span class="brand-name">waythrough</span><small>BY OCXLY GROUP</small></span></a>
+<a class="brand" href="/" aria-label="Waythrough by OCXLY Group, home"><img class="brand-icon" src="/images/waythrough-icon-96.png" alt="" width="48" height="48"><img class="print-logo" src="/images/waythrough-logo-horizontal.png" alt="" width="1200" height="396"><span><span class="brand-name">waythrough</span><small>BY OCXLY GROUP</small></span></a>
 <nav aria-label="Main navigation"><a href="/">Home</a><a href="/#tools">All topics</a><a href="#preferences">Reading preferences</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
