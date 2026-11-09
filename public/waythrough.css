@@ -148,3 +148,15 @@ details.preferences .preferences-body{padding:1.3rem 1.7rem}
 .footer-badge{width:5.5rem;height:auto;flex:none}
 @media(max-width:550px){.footer-badge{width:4.5rem}}
 @media print{.brand-icon,.brand>span{display:none!important}.print-logo{display:block;width:16rem;height:auto}.footer-badge{display:none}}
+
+/* ---- Footer notes ---- */
+.footer-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--line)}
+.footer-note{padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:.7rem}
+.footer-note h2{font-size:.9rem;letter-spacing:0;margin-bottom:.4rem}
+footer .footer-note p{font-size:.8rem;max-width:none;margin:0;line-height:1.6}
+.footer-note-medical,.footer-note-urgent{border-left:4px solid var(--lavender)}
+.footer-note-medical,.footer-note-urgent{grid-column:1/-1}
+.footer-note-medical p{font-size:.875rem!important}
+footer .footer-legal{margin-top:1.5rem;font-size:.8rem;max-width:none}
+@media(forced-colors:active){.footer-note{border:1px solid CanvasText}}
+@media print{.footer-notes{display:block}.footer-note{margin-bottom:.6rem;break-inside:avoid}}
