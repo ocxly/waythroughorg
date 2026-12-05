@@ -196,3 +196,14 @@ footer .footer-legal{margin-top:1.5rem;font-size:.8rem;max-width:none}
 .table-wrap tbody th{width:auto;font-size:1.05rem}
 .table-wrap td::before{content:attr(data-label);display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:.2rem}
 }
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin-top:1.5rem}
+.howto-card{padding:1.3rem 1.4rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--cyan);border-radius:.8rem}
+.howto-card h3{font-size:1.1rem;margin-bottom:.8rem}
+.howto-card ol{padding-left:1.3rem;margin:0 0 .8rem}
+.howto-card li{margin-bottom:.5rem;color:var(--muted)}
+.howto-card li::marker{color:var(--cyan);font-weight:650}
+.howto-card li strong{color:var(--text)}
+.howto-card p{margin:0;font-size:.9rem;font-weight:600}
+.sources li{color:var(--muted)}
+@media(forced-colors:active){.howto-card{border:1px solid CanvasText}}
+@media print{.howto{display:block}.howto-card{margin-bottom:.8rem;break-inside:avoid}}

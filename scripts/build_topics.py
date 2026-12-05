@@ -506,8 +506,8 @@ GUIDES = [
     {
         "slug": "hearing-and-technology",
         "topic": "hearing",
-        "title": "Hearing and technology: a practical guide",
-        "description": "A detailed, practical guide to technology for deaf and hard-of-hearing people: captions, relay, hearing aids, cochlear implants, assistive listening, alerts and emergency access.",
+        "title": "How to overcome hearing barriers with technology",
+        "description": "A detailed, step-by-step guide for deaf and hard-of-hearing people to overcoming everyday barriers with technology: captions, relay, emergency text, hearing aids, cochlear implants, assistive listening and visual alerts.",
     },
 ]
 GUIDE_SRC = Path(__file__).resolve().parent / "guides"
