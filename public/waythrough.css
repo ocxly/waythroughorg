@@ -160,3 +160,39 @@ footer .footer-note p{font-size:.8rem;max-width:none;margin:0;line-height:1.6}
 footer .footer-legal{margin-top:1.5rem;font-size:.8rem;max-width:none}
 @media(forced-colors:active){.footer-note{border:1px solid CanvasText}}
 @media print{.footer-notes{display:block}.footer-note{margin-bottom:.6rem;break-inside:avoid}}
+
+/* ---- Long-form guides ---- */
+.callout{margin-top:2rem;padding:1.3rem 1.5rem;border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:.8rem;background:var(--surface)}
+.callout h2,.callout h3{font-size:1.2rem;margin-bottom:.5rem}
+.callout h3 a{color:var(--text)}
+.callout p{color:var(--muted);margin-bottom:0}
+.callout .eyebrow{margin-bottom:.6rem}
+.callout .checklist{margin:.5rem 0 0}
+.callout-urgent{border-left-color:var(--lavender);margin-bottom:1rem}
+.callout-urgent p{color:var(--text)}
+.page-section .sub{margin:2.2rem 0 .6rem}
+.tool-card strong{color:var(--text)}
+.table-wrap{overflow-x:auto;margin-top:1.5rem;border:1px solid var(--line);border-radius:.8rem}
+.table-wrap:focus-visible{outline-offset:3px}
+.table-wrap table{width:100%;border-collapse:collapse;min-width:40rem;font-size:.95rem}
+.table-wrap caption{text-align:left;padding:1rem 1.2rem .4rem;font-weight:650}
+.table-wrap th,.table-wrap td{text-align:left;vertical-align:top;padding:.85rem 1.2rem;border-top:1px solid var(--line)}
+.table-wrap thead th{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.table-wrap tbody th{font-weight:650;width:22%}
+.table-wrap td{color:var(--muted)}
+.steps.steps-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:950px){.steps.steps-4{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){.steps.steps-4{grid-template-columns:1fr}.callout{padding:1rem}}
+@media(forced-colors:active){.callout,.table-wrap{border:1px solid CanvasText}}
+@media print{.table-wrap{overflow:visible;border:0}.table-wrap table{min-width:0}.steps.steps-4{display:block}.callout{break-inside:avoid}}
+@media(max-width:640px){
+.table-wrap{overflow:visible;border:0}
+.table-wrap table{min-width:0}
+.table-wrap caption{padding:0 0 .8rem}
+.table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.table-wrap tbody,.table-wrap tr,.table-wrap th,.table-wrap td{display:block;width:auto}
+.table-wrap tr{border:1px solid var(--line);border-radius:.8rem;background:var(--surface);margin-bottom:.8rem;padding:.4rem 0}
+.table-wrap th,.table-wrap td{border:0;padding:.5rem 1rem}
+.table-wrap tbody th{width:auto;font-size:1.05rem}
+.table-wrap td::before{content:attr(data-label);display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:.2rem}
+}

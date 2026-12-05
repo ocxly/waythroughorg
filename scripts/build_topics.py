@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the nine Waythrough topic pages into public/topics/, plus public/sitemap.xml.
+"""Generate the nine Waythrough topic pages into public/topics/, plus long-form guides from scripts/guides/ into public/guides/, and public/sitemap.xml.
 
 Edit the TOPICS data below, then run:  python3 scripts/build_topics.py
 Shared look and behaviour come from public/waythrough.css and public/waythrough.js.
@@ -500,6 +500,18 @@ TOPICS = [
     },
 ]
 
+# Long-form guides: body HTML lives in scripts/guides/<slug>.html.
+# "topic" links the guide from that topic page.
+GUIDES = [
+    {
+        "slug": "hearing-and-technology",
+        "topic": "hearing",
+        "title": "Hearing and technology: a practical guide",
+        "description": "A detailed, practical guide to technology for deaf and hard-of-hearing people: captions, relay, hearing aids, cochlear implants, assistive listening, alerts and emergency access.",
+    },
+]
+GUIDE_SRC = Path(__file__).resolve().parent / "guides"
+
 PREFS = """<details class="preferences container" id="preferences"><summary>Reading preferences</summary><div class="preferences-body"><p class="muted">Choose what feels comfortable. Settings are shared with every Waythrough page and saved on this browser when storage is available.</p><noscript><p>These optional controls need JavaScript. All reading content works without it.</p></noscript>
 <div class="preference-grid"><fieldset><legend>Color theme</legend><div class="control-row"><button type="button" data-theme-choice="light" aria-pressed="false" disabled>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false" disabled>Dark</button><button type="button" data-theme-choice="system" aria-pressed="true" disabled>Device</button></div></fieldset>
 <fieldset><legend>Text size · 100–150%</legend><div class="control-row"><button type="button" id="font-decrease" aria-label="Decrease text size" disabled>A−</button><span id="font-value">100%</span><button type="button" id="font-increase" aria-label="Increase text size" disabled>A+</button><button type="button" id="font-reset" disabled>Reset size</button></div></fieldset>
@@ -532,44 +544,23 @@ def e(t):
     return escape(t, quote=False)
 
 
-def page(i, t):
-    n = f"{i + 1:02d}"
-    prev_t = TOPICS[i - 1] if i > 0 else None
-    next_t = TOPICS[i + 1] if i + 1 < len(TOPICS) else None
-    involves = "".join(f'<article class="value"><h3>{e(h)}</h3><p>{e(p)}</p></article>' for h, p in t["involves"])
-    tools = "".join(
-        f'<div class="tool-card"><h4>{e(h)}</h4><ul>' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul></div>"
-        for h, items in t["tools"]
-    )
-    check = "".join(f"<li>{e(x)}</li>" for x in t["check"])
-    steps = "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["steps"])
-    helpers = "".join(f'<div class="helper"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["helpers"])
-    intro = "".join(f'<p class="lead">{e(p)}</p>' for p in t["intro"])
-    pager = '<nav class="pager container" aria-label="Topic navigation">'
-    if prev_t:
-        pager += f'<a class="prev" href="/topics/{prev_t["slug"]}"><small>← Previous · {TOPICS.index(prev_t) + 1:02d}</small>{e(prev_t["title"])}</a>'
-    else:
-        pager += '<a class="prev" href="/#tools"><small>← Back</small>All topics</a>'
-    if next_t:
-        pager += f'<a class="next" href="/topics/{next_t["slug"]}"><small>Next · {TOPICS.index(next_t) + 1:02d} →</small>{e(next_t["title"])}</a>'
-    else:
-        pager += '<a class="next" href="/#getting-started"><small>Next →</small>Getting started</a>'
-    pager += "</nav>"
-
+def shell(path, title, description, body):
+    """Wrap page body HTML in the shared head, header, reading controls and footer."""
+    url = f"{SITE}{path}"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="{escape(t['description'])}">
-<title>{e(t['title'])} · Waythrough</title>
-<link rel="canonical" href="https://waythrough.ocxly.org/topics/{t["slug"]}">
+<meta name="description" content="{escape(description)}">
+<title>{e(title)} · Waythrough</title>
+<link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Waythrough">
-<meta property="og:url" content="https://waythrough.ocxly.org/topics/{t["slug"]}">
-<meta property="og:title" content="{e(t["title"])} · Waythrough">
-<meta property="og:description" content="{escape(t["description"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(title)} · Waythrough">
+<meta property="og:description" content="{escape(description)}">
 <meta property="og:image" content="https://waythrough.ocxly.org/images/waythrough-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
@@ -592,7 +583,43 @@ def page(i, t):
 <nav aria-label="Main navigation"><a href="/">Home</a><a href="/#tools">All topics</a><a href="#preferences">Reading preferences</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
-<section class="page-hero container" aria-labelledby="page-title">
+{body}</main>
+{FOOTER}
+<script src="/waythrough.js"></script>
+</body>
+</html>
+"""
+
+
+def page(i, t):
+    n = f"{i + 1:02d}"
+    prev_t = TOPICS[i - 1] if i > 0 else None
+    next_t = TOPICS[i + 1] if i + 1 < len(TOPICS) else None
+    involves = "".join(f'<article class="value"><h3>{e(h)}</h3><p>{e(p)}</p></article>' for h, p in t["involves"])
+    tools = "".join(
+        f'<div class="tool-card"><h4>{e(h)}</h4><ul>' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul></div>"
+        for h, items in t["tools"]
+    )
+    check = "".join(f"<li>{e(x)}</li>" for x in t["check"])
+    steps = "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["steps"])
+    helpers = "".join(f'<div class="helper"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["helpers"])
+    intro = "".join(f'<p class="lead">{e(p)}</p>' for p in t["intro"])
+    guide_links = "".join(
+        f'<aside class="callout"><p class="eyebrow">In-depth guide</p><h3><a href="/guides/{g["slug"]}">{e(g["title"])} →</a></h3><p>{e(g["description"])}</p></aside>'
+        for g in GUIDES if g.get("topic") == t["slug"]
+    )
+    pager = '<nav class="pager container" aria-label="Topic navigation">'
+    if prev_t:
+        pager += f'<a class="prev" href="/topics/{prev_t["slug"]}"><small>← Previous · {TOPICS.index(prev_t) + 1:02d}</small>{e(prev_t["title"])}</a>'
+    else:
+        pager += '<a class="prev" href="/#tools"><small>← Back</small>All topics</a>'
+    if next_t:
+        pager += f'<a class="next" href="/topics/{next_t["slug"]}"><small>Next · {TOPICS.index(next_t) + 1:02d} →</small>{e(next_t["title"])}</a>'
+    else:
+        pager += '<a class="next" href="/#getting-started"><small>Next →</small>Getting started</a>'
+    pager += "</nav>"
+
+    body = f"""<section class="page-hero container" aria-labelledby="page-title">
 <p class="breadcrumb"><a href="/#tools">All topics</a> / Topic {n}</p>
 <p class="eyebrow">An everyday field guide</p>
 <span class="number" aria-hidden="true">{n}</span>
@@ -610,7 +637,7 @@ def page(i, t):
 <h2 id="tools-title">Tools to explore</h2>
 <p>Start with what you already have. Feature names vary by device and software version.</p>
 <div class="tool-grid">{tools}</div>
-</section>
+{guide_links}</section>
 <section class="container page-section" id="choose" tabindex="-1" aria-labelledby="choose-title">
 <h2 id="choose-title">Before you choose</h2>
 <ul class="checklist">{check}</ul>
@@ -628,16 +655,12 @@ def page(i, t):
 <p class="note" style="margin-top:2rem">{e(t['note'])}</p>
 </section>
 {pager}
-</main>
-{FOOTER}
-<script src="/waythrough.js"></script>
-</body>
-</html>
 """
+    return shell(f"/topics/{t['slug']}", t["title"], t["description"], body)
 
 
 def write_sitemap():
-    urls = [f"{SITE}/"] + [f"{SITE}/topics/{t['slug']}" for t in TOPICS]
+    urls = [f"{SITE}/"] + [f"{SITE}/topics/{t['slug']}" for t in TOPICS] + [f"{SITE}/guides/{g['slug']}" for g in GUIDES]
     body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
     (PUBLIC / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -677,6 +700,22 @@ def main():
         if old.name not in keep:
             old.unlink()
             print(f"removed topics/{old.name}")
+    gdir = PUBLIC / "guides"
+    gdir.mkdir(parents=True, exist_ok=True)
+    gkeep = set()
+    for g in GUIDES:
+        name = f"{g['slug']}.html"
+        body = (GUIDE_SRC / name).read_text(encoding="utf-8")
+        # Reading preferences go straight after the hero, as on topic pages
+        hero_end = body.index("</section>") + len("</section>")
+        body = body[:hero_end] + "\n" + PREFS + body[hero_end:]
+        (gdir / name).write_text(shell(f"/guides/{g['slug']}", g["title"], g["description"], body), encoding="utf-8")
+        gkeep.add(name)
+        print(f"guides/{name}")
+    for old in gdir.glob("*.html"):
+        if old.name not in gkeep:
+            old.unlink()
+            print(f"removed guides/{old.name}")
     write_sitemap()
     sync_footer(PUBLIC / "index.html")
     sync_footer(PUBLIC / "404.html")
