@@ -17,3 +17,4 @@
 - `build_topics.py` emits JSON-LD: homepage Organization + WebSite + ItemList (between `<!-- jsonld:start/end -->`, via `sync_home_schema`), topic pages WebPage + BreadcrumbList (`lastReviewed` = `REVIEWED_ISO`), guides Article + BreadcrumbList (`published`/`updated` keys in `GUIDES` — bump `updated` when editing a guide).
 - `public/llms.txt` is generated (llmstxt.org format) from TOPICS/GUIDES.
 - robots.txt allows all crawlers. As of 2026-12-06 `site:waythrough.ocxly.org` returned no results: site not yet indexed. Off-site steps (Search Console, Bing Webmaster, Cloudflare AI-crawler setting) are for the owner.
+- Google Search Console HTML-file verification: `public/google7d8399eba29733ad.html.html` (double extension on purpose). Workers assets' html_handling 307-redirects `/x.html` to `/x`; the double extension makes `/google7d8399eba29733ad.html` serve 200 with no redirect. Don't rename or delete it, or the property loses verification.
