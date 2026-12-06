@@ -12,3 +12,8 @@
 - Guides: long-form pages at `public/guides/<slug>.html`, GENERATED from body fragments in `scripts/guides/<slug>.html` registered in `GUIDES` in the build script (shared shell + reading preferences + footer added automatically; included in sitemap; linked from their topic page via a callout). First guide: hearing-and-technology, titled "How to overcome hearing barriers with technology" (10-barrier how-to + 13 sections + sources checked Dec 2026; also linked from homepage Hearing card).
 
 - Hearing guide now has `#overcome` ("Can technology overcome deafness itself?"): hearing aids, cochlear implants, ABIs, Otarmeni gene therapy (FDA accelerated approval 2026-04-23, OTOF only; 80% of 20 evaluable children improved), plus Deaf-culture note. Apple list splits Sound Recognition / Name Recognition. FDA press release added to sources.
+
+## AI / search visibility (Dec 2026)
+- `build_topics.py` emits JSON-LD: homepage Organization + WebSite + ItemList (between `<!-- jsonld:start/end -->`, via `sync_home_schema`), topic pages WebPage + BreadcrumbList (`lastReviewed` = `REVIEWED_ISO`), guides Article + BreadcrumbList (`published`/`updated` keys in `GUIDES` — bump `updated` when editing a guide).
+- `public/llms.txt` is generated (llmstxt.org format) from TOPICS/GUIDES.
+- robots.txt allows all crawlers. As of 2026-12-06 `site:waythrough.ocxly.org` returned no results: site not yet indexed. Off-site steps (Search Console, Bing Webmaster, Cloudflare AI-crawler setting) are for the owner.

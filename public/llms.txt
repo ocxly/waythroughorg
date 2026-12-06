@@ -1,0 +1,26 @@
+# Waythrough
+
+> Free, plain-language guides from OCXLY Group to everyday accessibility tools, adaptive technology and practical strategies for disabled people, people with long-term conditions, and the people who support them.
+
+Waythrough is educational information, not medical advice. It does not diagnose or treat any condition. Content last reviewed November 2026. Each topic page lists practical tools, a self-check, next steps and who can help.
+
+## In-depth guides
+
+- [How to overcome hearing barriers with technology](https://waythrough.ocxly.org/guides/hearing-and-technology): A detailed, step-by-step guide for deaf and hard-of-hearing people to overcoming everyday barriers with technology: captions, relay, emergency text, hearing aids, cochlear implants, assistive listening and visual alerts.
+
+## Topics
+
+- [Mind and learning](https://waythrough.ocxly.org/topics/mind-and-learning): Tools and approaches for ADHD, autism, dyslexia and other ways of thinking and learning.
+- [Memory and neurological needs](https://waythrough.ocxly.org/topics/memory-and-neurology): External prompts, routines and tools for brain injury, memory changes and neurological conditions.
+- [Vision](https://waythrough.ocxly.org/topics/vision): Screen readers, magnification, braille and other tools for blind and low-vision people.
+- [Hearing](https://waythrough.ocxly.org/topics/hearing): Captions, sign language, visual alerts and hearing technology for Deaf and hard-of-hearing people.
+- [Speech and communication](https://waythrough.ocxly.org/topics/communication): AAC, text-to-speech and other ways to communicate for people with aphasia, dysarthria or who are nonspeaking.
+- [Shoulders, arms, and hands](https://waythrough.ocxly.org/topics/shoulders-arms-and-hands): Voice control, switches, adaptive keyboards and everyday aids for reach, grip and tremor.
+- [Spine and whole-body mobility](https://waythrough.ocxly.org/topics/spine-and-mobility): Wheelchairs, seating, environmental controls and route planning for whole-body mobility.
+- [Energy, pain, and internal conditions](https://waythrough.ocxly.org/topics/energy-and-pain): Pacing, remote access and comfort tools for chronic pain, fatigue, long COVID and internal conditions.
+- [Hips, knees, legs, and feet](https://waythrough.ocxly.org/topics/hips-legs-and-feet): Mobility aids, orthoses, prostheses and travel planning for balance, walking and endurance.
+
+## Optional
+
+- [Home](https://waythrough.ocxly.org/): overview of all topics and reading preferences
+- [Sitemap](https://waythrough.ocxly.org/sitemap.xml)
