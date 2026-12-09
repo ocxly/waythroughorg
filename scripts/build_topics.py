@@ -553,6 +553,60 @@ TOPICS = [
         ],
         "note": "Employment law varies by country, employer size and situation, and time limits for claims can be short. This page is general information, not legal advice.",
     },
+    {
+        "slug": "education-and-learning",
+        "anchor": "education",
+        "title": "Education and learning",
+        "short": "Education & learning",
+        "description": "Accessible online learning, screen readers, captions and digital textbooks, exam arrangements, flexible study, note-taking tools and classroom accommodations.",
+        "intro": [
+            "Disabled students learn in every subject and at every level. The barriers are usually in how teaching is designed: lectures given only out loud, textbooks only in print, timed exams in a crowded hall, or a learning platform that doesn't work with assistive technology.",
+            "Many countries require schools, colleges and universities to make reasonable adjustments or accommodations. Rights and processes differ by age and country, and at college level students usually have to ask.",
+        ],
+        "involves": [
+            ("Getting the content", "Reading print, following spoken lectures, or using an online platform that doesn't work with your tools."),
+            ("Showing what you know", "Timed, handwritten exams that test speed or handwriting rather than understanding."),
+            ("Keeping up", "Fixed timetables and deadlines that don't fit fluctuating health or energy."),
+            ("Asking for support", "Knowing who to ask, what evidence is needed, and how support changes between school and college."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Built-in screen readers, magnification, text-to-speech and dictation.",
+                "Live captions in Teams, Zoom and Google Meet, and on phones and computers.",
+                "Reading tools such as Immersive Reader, plus focus modes and reminders.",
+                "Digital notebooks that combine typing, handwriting, audio and images.",
+            ]),
+            ("Accommodations to ask for", [
+                "Extra time, rest breaks, a reader or scribe, or a separate room for exams.",
+                "Slides, reading lists and recordings before or after class.",
+                "Accessible formats such as EPUB, large print or braille.",
+                "Flexible deadlines, a reduced course load, or online attendance.",
+            ]),
+            ("Specialist options", [
+                "Accessible textbook libraries such as Bookshare (US) and RNIB Bookshare (UK).",
+                "Human captioners, sign-language interpreters and specialist note takers.",
+                "Specialist screen readers, braille displays and assistive technology training.",
+                "Funding such as Disabled Students' Allowance for UK higher education.",
+            ]),
+        ],
+        "check": [
+            "Does the learning platform work with your assistive technology, including for quizzes and exams?",
+            "Are captions on recorded lectures accurate, or only automatic?",
+            "Are your agreed adjustments written down and shared with every tutor?",
+            "What's the deadline for requesting exam arrangements this term?",
+        ],
+        "steps": [
+            ("Name one barrier", "Pick the part of learning that's hardest right now: reading, lectures, exams or deadlines."),
+            ("Find the right person", "Contact the SENCo at school, or the disability service at college or university."),
+            ("Ask in writing", "Describe the barrier and suggest what would help, and keep a copy."),
+        ],
+        "helpers": [
+            ("Disability services and SENCos", "Arrange adjustments, exam arrangements, note takers and accessible formats."),
+            ("Assistive technology trainers", "Help you get the most from screen readers, dictation and study tools."),
+            ("Advice and advocacy services", "Give free help with education plans, appeals and complaints."),
+        ],
+        "note": "Education law differs by country, age and type of institution, and is changing in some places. This page is general information, not legal advice.",
+    },
 ]
 
 # Long-form guides: body HTML lives in scripts/guides/<slug>.html.
@@ -569,6 +623,12 @@ GUIDES = [
         "topic": "work-and-employment", "published": "2026-12-09", "updated": "2026-12-09",
         "title": "Accessible work and employment: your rights, adjustments and tools",
         "description": "A detailed, sourced guide to remote and hybrid work, reasonable adjustments, accessible recruitment and interviews, assistive technology for office work, self-employment, and disclosing a disability at work.",
+    },
+    {
+        "slug": "accessible-education-and-learning",
+        "topic": "education-and-learning", "published": "2026-12-09", "updated": "2026-12-09",
+        "title": "Accessible education and learning: tools, exams and your rights",
+        "description": "A detailed, sourced guide to accessible online learning, screen readers, captions and digital textbooks, alternative exam arrangements, flexible and self-paced study, note-taking tools and classroom accommodations.",
     },
 ]
 GUIDE_SRC = Path(__file__).resolve().parent / "guides"

@@ -23,3 +23,7 @@
 - 10th topic `work-and-employment` (anchor `#work`, card 10 + chip on homepage, added by hand to index.html) and guide `accessible-work-and-employment` (8 sections: rights table GB/US/EU, remote/hybrid, adjustments + request template, recruitment/interviews, office AT, self-employment, disclosure, if things go wrong; sources checked 2026-12-09).
 - Time-sensitive facts to re-check: GB tribunal time limit is 6 months from 1 Oct 2026 (Employment Rights Act 2025, per Acas); EEOC charge 180/300 days; JAN cost survey 61% free, median $300; Access to Work self-employed turnover >= £6,500.
 - Homepage topic cards are hand-written in index.html; adding a topic to TOPICS also needs a card + chip there.
+
+## Education and learning (Dec 2026)
+- 11th topic `education-and-learning` (anchor `#education`, card 11 + chip on homepage) and guide `accessible-education-and-learning` (rights table US/England, online platforms, screen readers/captions/textbooks, exam arrangements, flexible/UDL, note-taking, classroom accommodations, if things go wrong; sources checked 2026-12-09).
+- Time-sensitive facts: DOJ ADA Title II web rule compliance dates extended (Apr 2026 IFR) to 2027-04-26 / 2028-04-26; DSA (England) up to £27,783/yr; England SEND white paper (Feb 2026) is proposals only, existing law unchanged; UDL Guidelines 3.0 (Jul 2024).
