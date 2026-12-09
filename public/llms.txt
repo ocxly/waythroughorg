@@ -7,6 +7,7 @@ Waythrough is educational information, not medical advice. It does not diagnose 
 ## In-depth guides
 
 - [How to overcome hearing barriers with technology](https://waythrough.ocxly.org/guides/hearing-and-technology): A detailed, step-by-step guide for deaf and hard-of-hearing people to overcoming everyday barriers with technology: captions, relay, emergency text, hearing aids, cochlear implants, assistive listening and visual alerts.
+- [Accessible work and employment: your rights, adjustments and tools](https://waythrough.ocxly.org/guides/accessible-work-and-employment): A detailed, sourced guide to remote and hybrid work, reasonable adjustments, accessible recruitment and interviews, assistive technology for office work, self-employment, and disclosing a disability at work.
 
 ## Topics
 
@@ -19,6 +20,7 @@ Waythrough is educational information, not medical advice. It does not diagnose 
 - [Spine and whole-body mobility](https://waythrough.ocxly.org/topics/spine-and-mobility): Wheelchairs, seating, environmental controls and route planning for whole-body mobility.
 - [Energy, pain, and internal conditions](https://waythrough.ocxly.org/topics/energy-and-pain): Pacing, remote access and comfort tools for chronic pain, fatigue, long COVID and internal conditions.
 - [Hips, knees, legs, and feet](https://waythrough.ocxly.org/topics/hips-legs-and-feet): Mobility aids, orthoses, prostheses and travel planning for balance, walking and endurance.
+- [Work and employment](https://waythrough.ocxly.org/topics/work-and-employment): Remote and hybrid work, workplace adjustments, accessible interviews, assistive technology, self-employment and disclosure rights for disabled people.
 
 ## Optional
 

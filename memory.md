@@ -18,3 +18,8 @@
 - `public/llms.txt` is generated (llmstxt.org format) from TOPICS/GUIDES.
 - robots.txt allows all crawlers. As of 2026-12-06 `site:waythrough.ocxly.org` returned no results: site not yet indexed. Off-site steps (Search Console, Bing Webmaster, Cloudflare AI-crawler setting) are for the owner.
 - Google Search Console HTML-file verification: `public/google7d8399eba29733ad.html.html` (double extension on purpose). Workers assets' html_handling 307-redirects `/x.html` to `/x`; the double extension makes `/google7d8399eba29733ad.html` serve 200 with no redirect. Don't rename or delete it, or the property loses verification.
+
+## Work and employment (Dec 2026)
+- 10th topic `work-and-employment` (anchor `#work`, card 10 + chip on homepage, added by hand to index.html) and guide `accessible-work-and-employment` (8 sections: rights table GB/US/EU, remote/hybrid, adjustments + request template, recruitment/interviews, office AT, self-employment, disclosure, if things go wrong; sources checked 2026-12-09).
+- Time-sensitive facts to re-check: GB tribunal time limit is 6 months from 1 Oct 2026 (Employment Rights Act 2025, per Acas); EEOC charge 180/300 days; JAN cost survey 61% free, median $300; Access to Work self-employed turnover >= £6,500.
+- Homepage topic cards are hand-written in index.html; adding a topic to TOPICS also needs a card + chip there.

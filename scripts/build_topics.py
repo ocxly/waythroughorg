@@ -499,6 +499,60 @@ TOPICS = [
         ],
         "note": "Fall alerts can miss a fall or trigger by mistake. Battery, signal, setup and available responders affect whether help can be reached.",
     },
+    {
+        "slug": "work-and-employment",
+        "anchor": "work",
+        "title": "Work and employment",
+        "short": "Work & employment",
+        "description": "Remote and hybrid work, workplace adjustments, accessible interviews, assistive technology, self-employment and disclosure rights for disabled people.",
+        "intro": [
+            "Disabled people work in every kind of role, as employees, freelancers and business owners. The barriers are usually in how work is set up: fixed hours, inaccessible software or buildings, rigid recruitment, or a lack of understanding about what the law requires.",
+            "In many countries, employers must make reasonable adjustments (also called reasonable accommodations) so disabled applicants and staff aren't put at a disadvantage. Many of these changes cost little or nothing.",
+        ],
+        "involves": [
+            ("Getting hired", "Application forms, timed tests and interviews that don't fit how you communicate or process information."),
+            ("Doing the job", "Hours, workload, workspace and software that work against you rather than with you."),
+            ("Where you work", "Commuting, office noise or access that drain energy before work has started."),
+            ("Your information", "Deciding whether, when and how to tell an employer about a disability."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Built-in screen readers, magnification, dictation and voice control on Windows and Mac.",
+                "Live captions and transcripts in Teams, Zoom and Google Meet.",
+                "Reading tools such as Immersive Reader, plus focus modes that pause notifications.",
+                "Calendar reminders and task lists to plan work around energy and appointments.",
+            ]),
+            ("Adjustments to ask for", [
+                "Flexible hours, home or hybrid working, or a phased return after absence.",
+                "Extra time or a different format for tests and interviews.",
+                "A quieter workspace, different lighting, or an adapted desk and chair.",
+                "Written instructions, agendas in advance, and notes after meetings.",
+            ]),
+            ("Specialist options", [
+                "Specialist screen readers, braille displays, and switch or eye-gaze access.",
+                "Sign-language interpreters, human captioners (CART) and job coaches.",
+                "Workstation and occupational health assessments.",
+                "Government support schemes such as Access to Work in Great Britain.",
+            ]),
+        ],
+        "check": [
+            "Does the tool work with your employer's systems and security rules?",
+            "Who pays for it, and who supports it if it breaks?",
+            "Is the adjustment written down, with a date to review it?",
+            "Will it still work if you change manager, team or role?",
+        ],
+        "steps": [
+            ("Name one barrier", "Write down the one part of work or job-hunting that is hardest right now, and why."),
+            ("Find one change", "Look up ideas for that barrier, for example in the Job Accommodation Network's free database."),
+            ("Ask in writing", "Send a short, plain-language request to your manager, HR or the recruiter, and keep a copy."),
+        ],
+        "helpers": [
+            ("Job Accommodation Network (JAN)", "Free, confidential US advice on accommodations, the ADA and self-employment, useful wherever you live."),
+            ("Acas and Access to Work", "Free advice on workplace rights in Great Britain, and a government grant for support at work and interviews."),
+            ("Trade unions and disability organizations", "Can advise, represent members and connect you with people who've faced similar barriers."),
+        ],
+        "note": "Employment law varies by country, employer size and situation, and time limits for claims can be short. This page is general information, not legal advice.",
+    },
 ]
 
 # Long-form guides: body HTML lives in scripts/guides/<slug>.html.
@@ -509,6 +563,12 @@ GUIDES = [
         "topic": "hearing", "published": "2026-12-05", "updated": "2026-12-06",
         "title": "How to overcome hearing barriers with technology",
         "description": "A detailed, step-by-step guide for deaf and hard-of-hearing people to overcoming everyday barriers with technology: captions, relay, emergency text, hearing aids, cochlear implants, assistive listening and visual alerts.",
+    },
+    {
+        "slug": "accessible-work-and-employment",
+        "topic": "work-and-employment", "published": "2026-12-09", "updated": "2026-12-09",
+        "title": "Accessible work and employment: your rights, adjustments and tools",
+        "description": "A detailed, sourced guide to remote and hybrid work, reasonable adjustments, accessible recruitment and interviews, assistive technology for office work, self-employment, and disclosing a disability at work.",
     },
 ]
 GUIDE_SRC = Path(__file__).resolve().parent / "guides"
