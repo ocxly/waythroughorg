@@ -9,6 +9,7 @@ Waythrough is educational information, not medical advice. It does not diagnose 
 - [How to overcome hearing barriers with technology](https://waythrough.ocxly.org/guides/hearing-and-technology): A detailed, step-by-step guide for deaf and hard-of-hearing people to overcoming everyday barriers with technology: captions, relay, emergency text, hearing aids, cochlear implants, assistive listening and visual alerts.
 - [Accessible work and employment: your rights, adjustments and tools](https://waythrough.ocxly.org/guides/accessible-work-and-employment): A detailed, sourced guide to remote and hybrid work, reasonable adjustments, accessible recruitment and interviews, assistive technology for office work, self-employment, and disclosing a disability at work.
 - [Accessible education and learning: tools, exams and your rights](https://waythrough.ocxly.org/guides/accessible-education-and-learning): A detailed, sourced guide to accessible online learning, screen readers, captions and digital textbooks, alternative exam arrangements, flexible and self-paced study, note-taking tools and classroom accommodations.
+- [Accessible travel and transportation: planning, assistance and your rights](https://waythrough.ocxly.org/guides/accessible-travel-and-transportation): A detailed, sourced guide to accessible buses, trains and airports, wheelchair-friendly travel planning, assistance services and priority seating, travel apps, communication cards, and accessible accommodation.
 
 ## Topics
 
@@ -23,6 +24,7 @@ Waythrough is educational information, not medical advice. It does not diagnose 
 - [Hips, knees, legs, and feet](https://waythrough.ocxly.org/topics/hips-legs-and-feet): Mobility aids, orthoses, prostheses and travel planning for balance, walking and endurance.
 - [Work and employment](https://waythrough.ocxly.org/topics/work-and-employment): Remote and hybrid work, workplace adjustments, accessible interviews, assistive technology, self-employment and disclosure rights for disabled people.
 - [Education and learning](https://waythrough.ocxly.org/topics/education-and-learning): Accessible online learning, screen readers, captions and digital textbooks, exam arrangements, flexible study, note-taking tools and classroom accommodations.
+- [Travel and transportation](https://waythrough.ocxly.org/topics/travel-and-transportation): Accessible buses, trains and airports, wheelchair-friendly planning, assistance services, travel apps, communication cards and accessible places to stay.
 
 ## Optional
 

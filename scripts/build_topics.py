@@ -607,6 +607,60 @@ TOPICS = [
         ],
         "note": "Education law differs by country, age and type of institution, and is changing in some places. This page is general information, not legal advice.",
     },
+    {
+        "slug": "travel-and-transportation",
+        "anchor": "travel",
+        "title": "Travel and transportation",
+        "short": "Travel & transport",
+        "description": "Accessible buses, trains and airports, wheelchair-friendly planning, assistance services, travel apps, communication cards and accessible places to stay.",
+        "intro": [
+            "Disabled people travel for work, family and adventure. The barriers are usually in the journey's design: steps onto trains, broken lifts, announcements only spoken aloud, damaged wheelchairs, and hotel rooms described as accessible that aren't.",
+            "Many countries give disabled passengers a legal right to free assistance at airports and stations. Booking ahead helps, and knowing your rights makes it easier to travel independently and confidently.",
+        ],
+        "involves": [
+            ("Getting on board", "Steps, gaps and broken lifts between the street, the platform and the vehicle."),
+            ("Finding your way", "Signs, announcements and gate changes that aren't accessible to everyone."),
+            ("Keeping your equipment safe", "Wheelchairs and mobility aids damaged or delayed in transit."),
+            ("Somewhere to stay", "Rooms and destinations whose accessibility is vague or overstated."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Maps with wheelchair-accessible transit routes and step-free station information.",
+                "Live captions and notifications for gate and platform changes.",
+                "Phone notes or apps that work as communication cards.",
+                "Camera apps that read signs, menus and screens aloud.",
+            ]),
+            ("Services to ask for", [
+                "Free assistance at airports and stations, booked in advance or on the day.",
+                "Ramps, priority seating and wheelchair spaces on buses and trains.",
+                "Help through airport security, such as TSA Cares in the US.",
+                "Accessible hotel rooms described in detail before you book.",
+            ]),
+            ("Specialist options", [
+                "Paratransit and wheelchair-accessible taxis.",
+                "Recognised schemes such as the Hidden Disabilities Sunflower and JAM Card.",
+                "Specialist accessible travel agents and tours.",
+                "Mobility equipment hire and repair at your destination.",
+            ]),
+        ],
+        "check": [
+            "Is there step-free access at both ends of the journey, including lifts?",
+            "Have you booked assistance and got written confirmation?",
+            "Does the carrier know your wheelchair's size, weight and battery type?",
+            "Does the accommodation describe its accessible features in enough detail?",
+        ],
+        "steps": [
+            ("Map the journey", "List each stage, from front door to hotel room, and where a barrier could appear."),
+            ("Book assistance", "Contact the airline, rail company or operator, and keep the confirmation."),
+            ("Pack a plan B", "Carry your equipment details, a communication card and who to call if something goes wrong."),
+        ],
+        "helpers": [
+            ("Operators' accessibility teams", "Arrange assistance, seating and carriage of mobility equipment."),
+            ("Airport and station assistance staff", "Help you through the terminal and on and off the vehicle."),
+            ("Specialist travel agents and groups", "Share accessible destinations, hotels and first-hand reviews."),
+        ],
+        "note": "Passenger rights differ by country, operator and type of transport, and some rules are changing. This page is general information, not legal advice.",
+    },
 ]
 
 # Long-form guides: body HTML lives in scripts/guides/<slug>.html.
@@ -629,6 +683,12 @@ GUIDES = [
         "topic": "education-and-learning", "published": "2026-12-09", "updated": "2026-12-09",
         "title": "Accessible education and learning: tools, exams and your rights",
         "description": "A detailed, sourced guide to accessible online learning, screen readers, captions and digital textbooks, alternative exam arrangements, flexible and self-paced study, note-taking tools and classroom accommodations.",
+    },
+    {
+        "slug": "accessible-travel-and-transportation",
+        "topic": "travel-and-transportation", "published": "2026-12-09", "updated": "2026-12-09",
+        "title": "Accessible travel and transportation: planning, assistance and your rights",
+        "description": "A detailed, sourced guide to accessible buses, trains and airports, wheelchair-friendly travel planning, assistance services and priority seating, travel apps, communication cards, and accessible accommodation.",
     },
 ]
 GUIDE_SRC = Path(__file__).resolve().parent / "guides"
