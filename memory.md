@@ -56,3 +56,7 @@
 - 17th topic `sensory-friendly-environments` (anchor `#sensory`, card 17 + chip on homepage) and guide `sensory-friendly-spaces-homes-and-workplaces` (overload/triggers, sound tools, lighting + flash safety callout, public spaces incl. Sunflower, quiet rooms per PAS 6463, homes/workplaces with ADA/Equality Act/Directive 2000/78 Art 5 table; sources checked 2026-12-10).
 - Facts: Epilepsy Society 3–30 Hz common triggers, strobes ≤4 Hz (HSE); WCAG 2.3.1 three flashes; PAS 6463:2022. Acas neurodiversity page 404'd (moved), so not cited; NAS sensory page now at /advice-and-guidance/about-autism/sensory-processing.
 - Cross-links (2026-12-10): sensory guide ↔ work guide #adjustments and smart homes guide #lighting, one sentence each way.
+
+## Digital accessibility and online services (Dec 2026)
+- 18th topic `digital-accessibility-and-online-services` (anchor `#digital`, card 18 + chip on homepage) and guide `digital-accessibility-websites-apps-and-online-services` (design, WCAG 2.2/POUR/levels, laws table ADA II/III, 508, UK PSBAR, EU WAD, EAA; captions/alt text; keyboard/screen readers; AI tools + FTC accessiBe order; sources checked 2026-12-10).
+- Time-sensitive facts: ADA Title II web rule deadlines extended by IFR (FR 2026-07663) to 2027-04-26 (50k+) and 2028-04-26 (smaller/special districts); re-check for further changes. WebAIM Million 2026: 95.9% failures. EN 301 549 2026 version uses WCAG 2.2. FTC accessiBe $1M final order April 2025. Overlay-interference wording is user-report framing (no single official source).

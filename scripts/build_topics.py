@@ -931,6 +931,60 @@ TOPICS = [
         ],
         "note": "Sensory needs differ from person to person, and laws differ by country. This page is general information, not medical or legal advice. If light or sound sensitivity is new or getting worse, talk to a health professional.",
     },
+    {
+        "slug": "digital-accessibility-and-online-services",
+        "anchor": "digital",
+        "title": "Digital accessibility and online services",
+        "short": "Digital accessibility",
+        "description": "Accessible websites and apps, WCAG standards, government portals and online applications, captions, transcripts and alt text, keyboard and screen-reader access, and AI tools and their limits.",
+        "intro": [
+            "Benefits, banking, healthcare, study, work and shopping increasingly happen online. When a website or app can't be used with a keyboard, a screen reader, captions or larger text, it locks people out of services they need.",
+            "The Web Content Accessibility Guidelines (WCAG) set the shared standard, and public services in the US, UK and EU have legal duties to meet it. Knowing what good looks like helps you ask for it, report problems, or build it.",
+        ],
+        "involves": [
+            ("Design", "Contrast, readable text, clear structure and forms that explain themselves."),
+            ("Standards and law", "WCAG level AA and the laws that require it for public services."),
+            ("Media", "Captions, transcripts, audio description and image descriptions."),
+            ("Access methods", "Keyboard, screen readers, voice control, and where AI helps or falls short."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Screen readers: VoiceOver, TalkBack and Narrator.",
+                "Zoom, text size, contrast and reduce-motion settings.",
+                "Live captions and voice control.",
+                "AI image description in camera and accessibility apps.",
+            ]),
+            ("Things to look for on a service", [
+                "An accessibility statement with a contact for problems.",
+                "Full keyboard access with a visible focus indicator.",
+                "Accurate captions and transcripts for video and audio.",
+                "Another way to complete a task if the online route fails.",
+            ]),
+            ("For people who build services", [
+                "WCAG 2.2 level AA as the target.",
+                "W3C Easy Checks and automated checkers as a start.",
+                "Testing with disabled users and assistive technology.",
+                "Human review of AI-generated captions and alt text.",
+            ]),
+        ],
+        "check": [
+            "Can you complete the task using only a keyboard, or with your screen reader?",
+            "Do videos have accurate captions, and images useful descriptions?",
+            "Does the service have an accessibility statement and a way to report problems?",
+            "Is a tool claiming instant, automatic compliance?",
+        ],
+        "steps": [
+            ("Find the statement", "Look for the accessibility statement and contact details, usually in the footer."),
+            ("Report the barrier", "Say what you tried, what failed and what technology you use."),
+            ("Ask for another way", "Request a phone, paper or in-person route, and escalate if needed."),
+        ],
+        "helpers": [
+            ("Service accessibility contacts", "The first place to report a digital barrier."),
+            ("Equality and enforcement bodies", "Handle complaints when services don't respond."),
+            ("Assistive technology specialists", "Help you set up screen readers, magnifiers and voice control."),
+        ],
+        "note": "Laws, deadlines and standards differ by country and change over time. This page is general information, not legal advice.",
+    },
 ]
 
 # Long-form guides: body HTML lives in scripts/guides/<slug>.html.
@@ -989,6 +1043,12 @@ GUIDES = [
         "topic": "sensory-friendly-environments", "published": "2026-12-10", "updated": "2026-12-10",
         "title": "Sensory-friendly environments: calmer spaces at home, work and out in public",
         "description": "A detailed, sourced guide to sensory overload and environmental triggers, noise-reduction and sound-management tools, lighting and visual sensitivity, sensory-friendly public spaces, quiet rooms, and creating sensory-friendly homes and workplaces.",
+    },
+    {
+        "slug": "digital-accessibility-websites-apps-and-online-services",
+        "topic": "digital-accessibility-and-online-services", "published": "2026-12-10", "updated": "2026-12-10",
+        "title": "Digital accessibility: websites, apps and online services that work for everyone",
+        "description": "A detailed, sourced guide to accessible website and mobile app design, WCAG standards, accessible government portals and online applications, captions, transcripts and alternative text, keyboard and screen-reader compatibility, and AI-powered accessibility tools and their limitations.",
     },
 ]
 GUIDE_SRC = Path(__file__).resolve().parent / "guides"

@@ -15,6 +15,7 @@ Waythrough is educational information, not medical advice. It does not diagnose 
 - [Accessible banking, money and benefits: tools, rights and scam protection](https://waythrough.ocxly.org/guides/accessible-banking-money-and-benefits): A detailed, sourced guide to accessible banking apps, screen-reader-friendly financial services, digital payments and security, budgeting tools, accessible insurance and benefits information, and protection against financial exploitation and scams.
 - [Emergency preparedness and personal safety: alerts, evacuation and backup plans](https://waythrough.ocxly.org/guides/emergency-preparedness-and-personal-safety): A detailed, sourced guide to visual, vibration and audio emergency alerts, accessible evacuation planning, emergency communication cards, disability-inclusive shelters, personal emergency contacts and backup plans, and assistive technology during power and network failures.
 - [Sensory-friendly environments: calmer spaces at home, work and out in public](https://waythrough.ocxly.org/guides/sensory-friendly-spaces-homes-and-workplaces): A detailed, sourced guide to sensory overload and environmental triggers, noise-reduction and sound-management tools, lighting and visual sensitivity, sensory-friendly public spaces, quiet rooms, and creating sensory-friendly homes and workplaces.
+- [Digital accessibility: websites, apps and online services that work for everyone](https://waythrough.ocxly.org/guides/digital-accessibility-websites-apps-and-online-services): A detailed, sourced guide to accessible website and mobile app design, WCAG standards, accessible government portals and online applications, captions, transcripts and alternative text, keyboard and screen-reader compatibility, and AI-powered accessibility tools and their limitations.
 
 ## Topics
 
@@ -35,6 +36,7 @@ Waythrough is educational information, not medical advice. It does not diagnose 
 - [Money and financial services](https://waythrough.ocxly.org/topics/money-and-financial-services): Accessible banking apps, screen-reader-friendly services, digital payments and security, budgeting, insurance and benefits information, and protection from scams and financial exploitation.
 - [Emergency preparedness and safety](https://waythrough.ocxly.org/topics/emergency-preparedness-and-safety): Visual, vibration and audio alerts, accessible evacuation plans, emergency communication cards, inclusive shelters, emergency contacts and backup plans, and assistive technology in power and network failures.
 - [Sensory-friendly environments](https://waythrough.ocxly.org/topics/sensory-friendly-environments): Sensory overload and triggers, noise reduction, lighting and visual sensitivity, sensory-friendly public spaces, quiet rooms, and calmer homes and workplaces.
+- [Digital accessibility and online services](https://waythrough.ocxly.org/topics/digital-accessibility-and-online-services): Accessible websites and apps, WCAG standards, government portals and online applications, captions, transcripts and alt text, keyboard and screen-reader access, and AI tools and their limits.
 
 ## Optional
 
