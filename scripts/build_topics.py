@@ -823,6 +823,60 @@ TOPICS = [
         ],
         "note": "Financial rules, limits and benefits differ by country and change over time. This page is general information, not financial or legal advice. If you think you've been scammed, contact your bank straight away.",
     },
+    {
+        "slug": "emergency-preparedness-and-safety",
+        "anchor": "emergency",
+        "title": "Emergency preparedness and safety",
+        "short": "Emergency & safety",
+        "description": "Visual, vibration and audio alerts, accessible evacuation plans, emergency communication cards, inclusive shelters, emergency contacts and backup plans, and assistive technology in power and network failures.",
+        "intro": [
+            "Conventional warnings and plans often assume everyone can hear a siren, read a screen, use the stairs or manage without power. When they don't fit, disabled people can be the last to know and the hardest hit.",
+            "Planning ahead closes many of those gaps: alerts in more than one format, a written evacuation plan, a communication card, people who'll check on you, and backups for the equipment you rely on.",
+        ],
+        "involves": [
+            ("Getting warned", "Alerts you can see, feel or hear, through more than one channel."),
+            ("Getting out", "Evacuation routes, helpers and transport that work for you."),
+            ("Being understood", "Communication cards and medical information responders can use quickly."),
+            ("Keeping going", "Shelters, support networks and power backups for essential equipment."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Phone emergency alerts with distinctive sound, vibration and on-screen text.",
+                "Medical ID or emergency information visible from the lock screen.",
+                "Smartwatch vibration for alerts and alarms.",
+                "Offline maps, documents and pre-written messages.",
+            ]),
+            ("Equipment worth considering", [
+                "Strobe or bed-shaker smoke and carbon monoxide alarms.",
+                "Battery or wind-up radio and spare batteries.",
+                "Battery power stations or solar chargers for devices.",
+                "A backup mobility aid where possible.",
+            ]),
+            ("Registers and services", [
+                "UK emergencySMS (text 999) and Priority Services Registers.",
+                "US text-to-911 where available, and utility medical programs.",
+                "Personal evacuation plans at home, work and school.",
+                "Free home fire safety visits from fire services.",
+            ]),
+        ],
+        "check": [
+            "Are emergency alerts switched on, and do they reach you in a format you notice?",
+            "Do you have a written plan for getting out of home and work?",
+            "Who will check on you, and do they know your plan?",
+            "What do you rely on that needs power, and what's the backup for each?",
+        ],
+        "steps": [
+            ("Switch on alerts", "Check your phone's emergency alert settings and add a second warning channel."),
+            ("Write a one-page plan", "Routes, helpers, equipment, medicines, and how you communicate."),
+            ("Plan for no power", "Work out backups for essential equipment, phones and alarms."),
+        ],
+        "helpers": [
+            ("Local emergency management or civil protection", "Know local risks, shelters and evacuation transport."),
+            ("Fire and rescue services", "Offer home safety visits and advice on alarms and evacuation."),
+            ("Utilities, telecare and phone providers", "Offer priority support and power-cut backups."),
+        ],
+        "note": "Alert systems, rules and services differ by country and change over time. This page is general information, not professional safety advice. In an emergency, call 911 (US), 999 (UK) or 112 (EU).",
+    },
 ]
 
 # Long-form guides: body HTML lives in scripts/guides/<slug>.html.
@@ -869,6 +923,12 @@ GUIDES = [
         "topic": "money-and-financial-services", "published": "2026-12-10", "updated": "2026-12-10",
         "title": "Accessible banking, money and benefits: tools, rights and scam protection",
         "description": "A detailed, sourced guide to accessible banking apps, screen-reader-friendly financial services, digital payments and security, budgeting tools, accessible insurance and benefits information, and protection against financial exploitation and scams.",
+    },
+    {
+        "slug": "emergency-preparedness-and-personal-safety",
+        "topic": "emergency-preparedness-and-safety", "published": "2026-12-10", "updated": "2026-12-10",
+        "title": "Emergency preparedness and personal safety: alerts, evacuation and backup plans",
+        "description": "A detailed, sourced guide to visual, vibration and audio emergency alerts, accessible evacuation planning, emergency communication cards, disability-inclusive shelters, personal emergency contacts and backup plans, and assistive technology during power and network failures.",
     },
 ]
 GUIDE_SRC = Path(__file__).resolve().parent / "guides"
