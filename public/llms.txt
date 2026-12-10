@@ -11,6 +11,7 @@ Waythrough is educational information, not medical advice. It does not diagnose 
 - [Accessible education and learning: tools, exams and your rights](https://waythrough.ocxly.org/guides/accessible-education-and-learning): A detailed, sourced guide to accessible online learning, screen readers, captions and digital textbooks, alternative exam arrangements, flexible and self-paced study, note-taking tools and classroom accommodations.
 - [Accessible travel and transportation: planning, assistance and your rights](https://waythrough.ocxly.org/guides/accessible-travel-and-transportation): A detailed, sourced guide to accessible buses, trains and airports, wheelchair-friendly travel planning, assistance services and priority seating, travel apps, communication cards, and accessible accommodation.
 - [Smart homes and independent living: tools, adaptations and funding](https://waythrough.ocxly.org/guides/smart-homes-and-independent-living): A detailed, sourced guide to voice-controlled appliances, smart lighting, locks and security, accessible kitchens and bathrooms, automated reminders and routines, adaptive furniture and home modifications, and affordable or funded assistive devices.
+- [Relationships, social life and inclusion: connection on your terms](https://waythrough.ocxly.org/guides/relationships-social-life-and-inclusion): A detailed, sourced guide to building friendships, dating, marriage and relationships, accessible social events, communication differences, social expectations and boundaries, and reducing isolation and exclusion.
 
 ## Topics
 
@@ -27,6 +28,7 @@ Waythrough is educational information, not medical advice. It does not diagnose 
 - [Education and learning](https://waythrough.ocxly.org/topics/education-and-learning): Accessible online learning, screen readers, captions and digital textbooks, exam arrangements, flexible study, note-taking tools and classroom accommodations.
 - [Travel and transportation](https://waythrough.ocxly.org/topics/travel-and-transportation): Accessible buses, trains and airports, wheelchair-friendly planning, assistance services, travel apps, communication cards and accessible places to stay.
 - [Independent living and smart homes](https://waythrough.ocxly.org/topics/independent-living-and-smart-homes): Voice-controlled appliances, smart lighting, locks and security, accessible kitchens and bathrooms, reminders and routines, home modifications and affordable equipment.
+- [Relationships and social life](https://waythrough.ocxly.org/topics/relationships-and-social-life): Building friendships, dating and relationships, accessible social events, communication differences, boundaries, and reducing isolation.
 
 ## Optional
 

@@ -37,3 +37,8 @@
 ## Independent living and smart homes (Dec 2026)
 - 13th topic `independent-living-and-smart-homes` (anchor `#home`, card 13 + chip on homepage) and guide `smart-homes-and-independent-living` (voice control, lighting/locks/security, kitchens/bathrooms, reminders/routines, furniture + modifications with US/UK funding table, affordable devices, privacy/security/backups; sources checked 2026-12-10).
 - Time-sensitive facts: DFG max England £30,000 / Wales £36,000 / NI £25,000 (none in Scotland); England council minor adaptations free under £1,000; VA HISA $6,800 / $2,000; UK PSTI default-password ban from 2024-04-29. US Cyber Trust Mark deliberately not cited: its lead administrator withdrew and the program was in limbo as of Dec 2026.
+
+## Relationships and social life (Dec 2026)
+- 14th topic `relationships-and-social-life` (anchor `#social`, card 14 + chip on homepage) and guide `relationships-social-life-and-inclusion` (friendships, dating/marriage incl. benefits-and-partners table SSI/UC/PIP, accessible events, communication differences + double empathy, boundaries, isolation, safety incl. abuse helplines; sources checked 2026-12-10).
+- Time-sensitive facts: ONS loneliness 2019 (13.3% vs 3.4%); ONS domestic abuse YE Mar 2025 (13.4% vs 6.7%); US DV Hotline 1-800-799-7233 / text START to 88788; UK National Domestic Abuse Helpline 0808 2000 247. MCA 2005 s27 applies to England and Wales only.
+- legislation.gov.uk blocks Firecrawl page scrapes (404); read statute text with the Alexandria provider `legislation-gov-uk` `legislation/get_provision` instead.

@@ -715,6 +715,60 @@ TOPICS = [
         ],
         "note": "Grants, rules and device features vary by country and change over time. This page is general information, not professional advice.",
     },
+    {
+        "slug": "relationships-and-social-life",
+        "anchor": "social",
+        "title": "Relationships and social life",
+        "short": "Relationships & social life",
+        "description": "Building friendships, dating and relationships, accessible social events, communication differences, boundaries, and reducing isolation.",
+        "intro": [
+            "Disabled people make friends, date, fall in love, marry and enjoy a social life like anyone else. What gets in the way is usually the setting: inaccessible venues, noisy rooms, other people's assumptions, cost and energy, or benefit rules that penalise having a partner.",
+            "Connection can look many ways, from one close friend to a busy social life, in person or online. The aim is the kind and amount of contact that feels right to you.",
+        ],
+        "involves": [
+            ("Meeting people", "Finding groups, places and activities that work for your body, energy and communication."),
+            ("Relationships", "Dating, intimacy, partnership and marriage, including how they affect care and benefits."),
+            ("Being understood", "Communication differences that both sides need to bridge."),
+            ("Feeling included", "Events, venues and attitudes that leave people out."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Video calls with live captions, and text-based chat.",
+                "AAC apps and phone notes that work as communication cards.",
+                "Shared calendars and reminders to keep in touch.",
+                "Online groups, forums and games to connect from home.",
+            ]),
+            ("Support to ask for", [
+                "Accessible venues, quiet spaces and information in advance of events.",
+                "Interpreters, captions or extra time in conversations.",
+                "Benefits advice before marrying or moving in together.",
+                "Sexual health and occupational therapy advice on intimacy.",
+            ]),
+            ("Community options", [
+                "Disabled people's organisations and peer support groups.",
+                "Befriending schemes and social prescribing.",
+                "Adaptive sports, hobby groups and volunteering.",
+                "Domestic abuse services that offer accessible support.",
+            ]),
+        ],
+        "check": [
+            "Does the venue or activity work for your access, energy and communication needs?",
+            "Have you told people what helps, if you want to?",
+            "Could marriage or moving in together change your benefits?",
+            "Is someone controlling your money, medication, equipment or who you see?",
+        ],
+        "steps": [
+            ("Pick one connection", "Choose one person or group you'd like to see more of."),
+            ("Make it work for you", "Suggest a place, time and format that fits your energy and access needs."),
+            ("Ask for what helps", "Share a simple line about what makes it easier, and keep the boundaries you need."),
+        ],
+        "helpers": [
+            ("Disabled people's organisations", "Run peer groups, social events and advocacy."),
+            ("Befriending and social prescribing", "Connect you with volunteers and community activities."),
+            ("Benefits advisers and relationship services", "Help you plan, and support individuals and couples."),
+        ],
+        "note": "Benefit rules and laws differ by country and change over time. This page is general information, not legal or relationship advice. If you're in danger, contact emergency services.",
+    },
 ]
 
 # Long-form guides: body HTML lives in scripts/guides/<slug>.html.
@@ -749,6 +803,12 @@ GUIDES = [
         "topic": "independent-living-and-smart-homes", "published": "2026-12-10", "updated": "2026-12-10",
         "title": "Smart homes and independent living: tools, adaptations and funding",
         "description": "A detailed, sourced guide to voice-controlled appliances, smart lighting, locks and security, accessible kitchens and bathrooms, automated reminders and routines, adaptive furniture and home modifications, and affordable or funded assistive devices.",
+    },
+    {
+        "slug": "relationships-social-life-and-inclusion",
+        "topic": "relationships-and-social-life", "published": "2026-12-10", "updated": "2026-12-10",
+        "title": "Relationships, social life and inclusion: connection on your terms",
+        "description": "A detailed, sourced guide to building friendships, dating, marriage and relationships, accessible social events, communication differences, social expectations and boundaries, and reducing isolation and exclusion.",
     },
 ]
 GUIDE_SRC = Path(__file__).resolve().parent / "guides"
