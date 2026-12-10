@@ -33,3 +33,7 @@
 - 12th topic `travel-and-transportation` (anchor `#travel`, card 12 + chip on homepage) and guide `accessible-travel-and-transportation` (rights table US/UK/GB rail/EU, buses-trains-airports, wheelchair planning, assistance + priority seating, apps, communication cards, accommodation incl. ADA 28 CFR 36.302(e), if things go wrong; sources checked 2026-12-09).
 - Time-sensitive facts: DOT 2024 Wheelchair Rule: 4 provisions (mishandled-wheelchair liability, refresher-training frequency, pre-departure notice, fare-difference refunds) paused until 2027-04-30 (FR 2026-15835); re-check after that date. TSA Cares 72 h, 855-787-2227. GB Passenger Assist bookable up to 2 h ahead. EU notice: air/sea 48 h, coach 36 h, rail 24 h.
 - The container's curl can't reach external sites (proxy); check source URLs with Firecrawl instead.
+
+## Independent living and smart homes (Dec 2026)
+- 13th topic `independent-living-and-smart-homes` (anchor `#home`, card 13 + chip on homepage) and guide `smart-homes-and-independent-living` (voice control, lighting/locks/security, kitchens/bathrooms, reminders/routines, furniture + modifications with US/UK funding table, affordable devices, privacy/security/backups; sources checked 2026-12-10).
+- Time-sensitive facts: DFG max England £30,000 / Wales £36,000 / NI £25,000 (none in Scotland); England council minor adaptations free under £1,000; VA HISA $6,800 / $2,000; UK PSTI default-password ban from 2024-04-29. US Cyber Trust Mark deliberately not cited: its lead administrator withdrew and the program was in limbo as of Dec 2026.

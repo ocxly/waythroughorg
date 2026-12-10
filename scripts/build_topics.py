@@ -661,6 +661,60 @@ TOPICS = [
         ],
         "note": "Passenger rights differ by country, operator and type of transport, and some rules are changing. This page is general information, not legal advice.",
     },
+    {
+        "slug": "independent-living-and-smart-homes",
+        "anchor": "home",
+        "title": "Independent living and smart homes",
+        "short": "Independent living & smart homes",
+        "description": "Voice-controlled appliances, smart lighting, locks and security, accessible kitchens and bathrooms, reminders and routines, home modifications and affordable equipment.",
+        "intro": [
+            "Home should be the easiest place to be yourself. Light switches out of reach, doors that are hard to answer, a bath with a high side, or medicines that are easy to forget can make everyday tasks take more effort than they need to.",
+            "Smart technology, simple equipment and changes to the home can help. Many of the most useful options are cheap or free, and grants and assessments can help with bigger changes.",
+        ],
+        "involves": [
+            ("Controlling your space", "Reaching switches, answering the door, adjusting heating and lighting."),
+            ("Everyday tasks", "Cooking, washing and using the toilet safely and with less effort."),
+            ("Remembering and planning", "Medicines, appointments, bills and household chores."),
+            ("Getting around the home", "Steps, stairs, narrow doorways and furniture at the wrong height."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Voice assistants that control lights, plugs, heating and locks.",
+                "Reminders, routines and shared lists on phones and smart speakers.",
+                "Phone accessibility features that operate smart home apps by switch, eyes or voice.",
+                "Video doorbells and alerts sent to your phone.",
+            ]),
+            ("Simple equipment", [
+                "Smart plugs, motion-sensor lights and lever taps.",
+                "Grab rails, shower seats, raised toilet seats and non-slip mats.",
+                "Perching stools, kettle tippers, reachers and jar openers.",
+                "Automatic pill dispensers and personal alarms.",
+            ]),
+            ("Bigger changes", [
+                "Ramps, stairlifts, widened doors and level-access showers.",
+                "Smart locks and automatic door openers.",
+                "Riser-recliner chairs, profiling beds and adjustable tables.",
+                "Grants such as the Disabled Facilities Grant (UK) and VA HISA (US).",
+            ]),
+        ],
+        "check": [
+            "Is there a non-smart way to open the door and call for help if the internet or power fails?",
+            "Does the device work with the assistant and accessibility features you already use?",
+            "How long will the maker provide security updates?",
+            "Have you asked for an assessment before paying for equipment or adaptations?",
+        ],
+        "steps": [
+            ("Name one task", "Pick the job at home that takes the most effort or feels least safe."),
+            ("Try the simplest fix", "A smart plug, a grab rail or a reminder may be enough."),
+            ("Ask about assessments and grants", "An occupational therapist or council can advise and may fund bigger changes."),
+        ],
+        "helpers": [
+            ("Occupational therapists", "Assess daily tasks and recommend equipment and adaptations."),
+            ("Councils and assistive technology programs", "Provide assessments, loans, equipment and grants."),
+            ("Trusted installers", "Fit rails, lifts, smart switches and door openers safely."),
+        ],
+        "note": "Grants, rules and device features vary by country and change over time. This page is general information, not professional advice.",
+    },
 ]
 
 # Long-form guides: body HTML lives in scripts/guides/<slug>.html.
@@ -689,6 +743,12 @@ GUIDES = [
         "topic": "travel-and-transportation", "published": "2026-12-09", "updated": "2026-12-09",
         "title": "Accessible travel and transportation: planning, assistance and your rights",
         "description": "A detailed, sourced guide to accessible buses, trains and airports, wheelchair-friendly travel planning, assistance services and priority seating, travel apps, communication cards, and accessible accommodation.",
+    },
+    {
+        "slug": "smart-homes-and-independent-living",
+        "topic": "independent-living-and-smart-homes", "published": "2026-12-10", "updated": "2026-12-10",
+        "title": "Smart homes and independent living: tools, adaptations and funding",
+        "description": "A detailed, sourced guide to voice-controlled appliances, smart lighting, locks and security, accessible kitchens and bathrooms, automated reminders and routines, adaptive furniture and home modifications, and affordable or funded assistive devices.",
     },
 ]
 GUIDE_SRC = Path(__file__).resolve().parent / "guides"
