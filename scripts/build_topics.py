@@ -944,7 +944,7 @@ GUIDES = [
     },
     {
         "slug": "accessible-work-and-employment",
-        "topic": "work-and-employment", "published": "2026-12-09", "updated": "2026-12-09",
+        "topic": "work-and-employment", "published": "2026-12-09", "updated": "2026-12-10",
         "title": "Accessible work and employment: your rights, adjustments and tools",
         "description": "A detailed, sourced guide to remote and hybrid work, reasonable adjustments, accessible recruitment and interviews, assistive technology for office work, self-employment, and disclosing a disability at work.",
     },

@@ -55,3 +55,4 @@
 ## Sensory-friendly environments (Dec 2026)
 - 17th topic `sensory-friendly-environments` (anchor `#sensory`, card 17 + chip on homepage) and guide `sensory-friendly-spaces-homes-and-workplaces` (overload/triggers, sound tools, lighting + flash safety callout, public spaces incl. Sunflower, quiet rooms per PAS 6463, homes/workplaces with ADA/Equality Act/Directive 2000/78 Art 5 table; sources checked 2026-12-10).
 - Facts: Epilepsy Society 3–30 Hz common triggers, strobes ≤4 Hz (HSE); WCAG 2.3.1 three flashes; PAS 6463:2022. Acas neurodiversity page 404'd (moved), so not cited; NAS sensory page now at /advice-and-guidance/about-autism/sensory-processing.
+- Cross-links (2026-12-10): sensory guide ↔ work guide #adjustments and smart homes guide #lighting, one sentence each way.
