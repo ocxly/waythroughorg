@@ -46,3 +46,4 @@
 ## Money and financial services (Dec 2026)
 - 15th topic `money-and-financial-services` (anchor `#money`, card 15 + chip on homepage) and guide `accessible-banking-money-and-benefits` (banking apps, screen-reader-friendly services, payments/security, budgeting incl. ABLE, insurance + benefits with UK/US/EU protections table, payees/appointees, scams + financial abuse; sources checked 2026-12-10).
 - Time-sensitive facts: UK APP scam reimbursement max £85,000, optional £100 excess not for vulnerable consumers, FOS limit £430,000; Report Fraud (replaced Action Fraud 2025-12-04) 0300 123 2040; UK 159; US Reg E $50 if reported within 2 business days; ABLE onset before 46 from 2026, 2026 limit $20,000; EAA applies from June 2025. Talking-ATM ADA 707.5 claim not cited (couldn't verify source).
+- Scope decision (user, 2026-12-10): keep guides covering US, UK and EU; do not narrow to one country.
