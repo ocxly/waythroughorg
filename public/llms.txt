@@ -14,6 +14,7 @@ Waythrough is educational information, not medical advice. It does not diagnose 
 - [Relationships, social life and inclusion: connection on your terms](https://waythrough.ocxly.org/guides/relationships-social-life-and-inclusion): A detailed, sourced guide to building friendships, dating, marriage and relationships, accessible social events, communication differences, social expectations and boundaries, and reducing isolation and exclusion.
 - [Accessible banking, money and benefits: tools, rights and scam protection](https://waythrough.ocxly.org/guides/accessible-banking-money-and-benefits): A detailed, sourced guide to accessible banking apps, screen-reader-friendly financial services, digital payments and security, budgeting tools, accessible insurance and benefits information, and protection against financial exploitation and scams.
 - [Emergency preparedness and personal safety: alerts, evacuation and backup plans](https://waythrough.ocxly.org/guides/emergency-preparedness-and-personal-safety): A detailed, sourced guide to visual, vibration and audio emergency alerts, accessible evacuation planning, emergency communication cards, disability-inclusive shelters, personal emergency contacts and backup plans, and assistive technology during power and network failures.
+- [Sensory-friendly environments: calmer spaces at home, work and out in public](https://waythrough.ocxly.org/guides/sensory-friendly-spaces-homes-and-workplaces): A detailed, sourced guide to sensory overload and environmental triggers, noise-reduction and sound-management tools, lighting and visual sensitivity, sensory-friendly public spaces, quiet rooms, and creating sensory-friendly homes and workplaces.
 
 ## Topics
 
@@ -33,6 +34,7 @@ Waythrough is educational information, not medical advice. It does not diagnose 
 - [Relationships and social life](https://waythrough.ocxly.org/topics/relationships-and-social-life): Building friendships, dating and relationships, accessible social events, communication differences, boundaries, and reducing isolation.
 - [Money and financial services](https://waythrough.ocxly.org/topics/money-and-financial-services): Accessible banking apps, screen-reader-friendly services, digital payments and security, budgeting, insurance and benefits information, and protection from scams and financial exploitation.
 - [Emergency preparedness and safety](https://waythrough.ocxly.org/topics/emergency-preparedness-and-safety): Visual, vibration and audio alerts, accessible evacuation plans, emergency communication cards, inclusive shelters, emergency contacts and backup plans, and assistive technology in power and network failures.
+- [Sensory-friendly environments](https://waythrough.ocxly.org/topics/sensory-friendly-environments): Sensory overload and triggers, noise reduction, lighting and visual sensitivity, sensory-friendly public spaces, quiet rooms, and calmer homes and workplaces.
 
 ## Optional
 

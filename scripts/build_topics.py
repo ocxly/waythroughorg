@@ -877,6 +877,60 @@ TOPICS = [
         ],
         "note": "Alert systems, rules and services differ by country and change over time. This page is general information, not professional safety advice. In an emergency, call 911 (US), 999 (UK) or 112 (EU).",
     },
+    {
+        "slug": "sensory-friendly-environments",
+        "anchor": "sensory",
+        "title": "Sensory-friendly environments",
+        "short": "Sensory-friendly spaces",
+        "description": "Sensory overload and triggers, noise reduction, lighting and visual sensitivity, sensory-friendly public spaces, quiet rooms, and calmer homes and workplaces.",
+        "intro": [
+            "Buzzing lights, echoing rooms, crowds, strong smells and constant noise can drain energy, cause pain or make a place impossible to use. For many people, the environment decides whether they can take part.",
+            "Sensory needs differ: some people are over-sensitive, some under-sensitive, and many are both. The aim is control: being able to dim, quieten, step away or recover when you need to.",
+        ],
+        "involves": [
+            ("Overload", "Knowing your triggers, early warning signs and what helps you recover."),
+            ("Sound and light", "Tools and settings that block, soften or replace what's too much."),
+            ("Public spaces", "Quieter hours, sensory maps, relaxed events and calm spaces."),
+            ("Home and work", "Changes you can make yourself, and adjustments you can ask for."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Focus and do-not-disturb modes.",
+                "Built-in background sounds such as white noise or rain.",
+                "Dark mode, reduce motion and colour filters.",
+                "Smart bulbs you can dim by voice or app.",
+            ]),
+            ("Things worth trying", [
+                "Noise-cancelling headphones, filtered earplugs or ear defenders.",
+                "Warm, dimmable, flicker-free lighting and tinted glasses.",
+                "Soft furnishings and acoustic panels to reduce echo.",
+                "Weighted items or fidgets if they help you.",
+            ]),
+            ("Support to ask for", [
+                "A quieter desk or a quiet space at work.",
+                "Changes to lighting and noise as reasonable adjustments.",
+                "Quiet hours, sensory maps and relaxed performances at venues.",
+                "Occupational therapy assessment of sensory needs.",
+            ]),
+        ],
+        "check": [
+            "Which places and times leave you most drained, and why?",
+            "Can you control the light and sound where you spend most time?",
+            "Is there somewhere you can step away to when it's too much?",
+            "Have you asked your employer or school for sensory adjustments?",
+        ],
+        "steps": [
+            ("Notice your triggers", "Keep a short note of what overwhelms you and what helps."),
+            ("Change one thing", "Swap a bulb, move a desk, or add headphones or a quiet corner."),
+            ("Ask for adjustments", "Explain what helps and request changes at work, school or venues."),
+        ],
+        "helpers": [
+            ("Occupational therapists", "Assess sensory needs and suggest practical changes."),
+            ("Employers and occupational health", "Arrange reasonable adjustments at work."),
+            ("Disability and condition organisations", "Share guidance and support sensory-friendly venues."),
+        ],
+        "note": "Sensory needs differ from person to person, and laws differ by country. This page is general information, not medical or legal advice. If light or sound sensitivity is new or getting worse, talk to a health professional.",
+    },
 ]
 
 # Long-form guides: body HTML lives in scripts/guides/<slug>.html.
@@ -929,6 +983,12 @@ GUIDES = [
         "topic": "emergency-preparedness-and-safety", "published": "2026-12-10", "updated": "2026-12-10",
         "title": "Emergency preparedness and personal safety: alerts, evacuation and backup plans",
         "description": "A detailed, sourced guide to visual, vibration and audio emergency alerts, accessible evacuation planning, emergency communication cards, disability-inclusive shelters, personal emergency contacts and backup plans, and assistive technology during power and network failures.",
+    },
+    {
+        "slug": "sensory-friendly-spaces-homes-and-workplaces",
+        "topic": "sensory-friendly-environments", "published": "2026-12-10", "updated": "2026-12-10",
+        "title": "Sensory-friendly environments: calmer spaces at home, work and out in public",
+        "description": "A detailed, sourced guide to sensory overload and environmental triggers, noise-reduction and sound-management tools, lighting and visual sensitivity, sensory-friendly public spaces, quiet rooms, and creating sensory-friendly homes and workplaces.",
     },
 ]
 GUIDE_SRC = Path(__file__).resolve().parent / "guides"

@@ -51,3 +51,7 @@
 ## Emergency preparedness and safety (Dec 2026)
 - 16th topic `emergency-preparedness-and-safety` (anchor `#emergency`, card 16 + chip on homepage) and guide `emergency-preparedness-and-personal-safety` (alerts table WEA/UK Emergency Alerts/EU public warning, evacuation incl. England Residential PEEPs, communication cards, ADA shelters, contacts/go-bag/registers, power and network failures; sources checked 2026-12-10).
 - Time-sensitive facts: UK alerts siren ~10 s even on silent; UK emergencySMS text "register" to 999; EECC Art 110 public warnings from 2022-06-21; EU 112 voice/text/video real time under EAA from 2025-06-28; England Residential PEEPs in force 2026-04-06 (18 m+, or 11 m+ with simultaneous evacuation); Ofcom digital landline backup at least 1 h; FCC 24 h backup-power option since 2019-02-13. ADA shelter source is archive.ada.gov (Tool Kit ch. 7); swap if DOJ republishes.
+
+## Sensory-friendly environments (Dec 2026)
+- 17th topic `sensory-friendly-environments` (anchor `#sensory`, card 17 + chip on homepage) and guide `sensory-friendly-spaces-homes-and-workplaces` (overload/triggers, sound tools, lighting + flash safety callout, public spaces incl. Sunflower, quiet rooms per PAS 6463, homes/workplaces with ADA/Equality Act/Directive 2000/78 Art 5 table; sources checked 2026-12-10).
+- Facts: Epilepsy Society 3–30 Hz common triggers, strobes ≤4 Hz (HSE); WCAG 2.3.1 three flashes; PAS 6463:2022. Acas neurodiversity page 404'd (moved), so not cited; NAS sensory page now at /advice-and-guidance/about-autism/sensory-processing.
