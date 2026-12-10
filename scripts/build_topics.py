@@ -769,6 +769,60 @@ TOPICS = [
         ],
         "note": "Benefit rules and laws differ by country and change over time. This page is general information, not legal or relationship advice. If you're in danger, contact emergency services.",
     },
+    {
+        "slug": "money-and-financial-services",
+        "anchor": "money",
+        "title": "Money and financial services",
+        "short": "Money & finance",
+        "description": "Accessible banking apps, screen-reader-friendly services, digital payments and security, budgeting, insurance and benefits information, and protection from scams and financial exploitation.",
+        "intro": [
+            "Managing money is harder when apps have unlabelled buttons, forms time out, phone menus are hard to hear and letters arrive in print you can't read. Many of these barriers can be removed with the right settings, the right provider and the support you're entitled to ask for.",
+            "Good financial access means you can check, spend, save and get help with your money independently, and stay protected from scams and from people who would take advantage.",
+        ],
+        "involves": [
+            ("Everyday banking", "Apps, statements, cards and cash machines that work with your access needs."),
+            ("Paying safely", "Contactless, phone wallets and security checks that are both accessible and secure."),
+            ("Planning", "Budgeting, extra disability-related costs, benefits and insurance."),
+            ("Protection", "Spotting scams and financial abuse, and knowing where to report them."),
+        ],
+        "tools": [
+            ("Already on many devices", [
+                "Screen readers, large text and voice control in banking apps.",
+                "Face or fingerprint login instead of typed passwords.",
+                "Payment alerts, card freezing and spending limits in the app.",
+                "Phone wallets for tap-to-pay.",
+            ]),
+            ("Support to ask for", [
+                "Statements and letters in large print, braille, audio or accessible PDF.",
+                "Extra time, call-backs, relay services or interpreters on calls.",
+                "A note of your needs on your account.",
+                "Help completing benefits and insurance forms.",
+            ]),
+            ("Protections and services", [
+                "Fraud reimbursement and complaint schemes.",
+                "Free benefits calculators and welfare rights advice.",
+                "Free debt advice.",
+                "Fraud reporting and adult safeguarding services.",
+            ]),
+        ],
+        "check": [
+            "Does your banking app work fully with your screen reader, text size or voice control?",
+            "Has your bank recorded the formats and support you need?",
+            "Have you checked which benefits you might be entitled to?",
+            "Is anyone pressuring you about money or controlling your accounts?",
+        ],
+        "steps": [
+            ("Tell your bank", "Explain what you need and ask them to record it on your account."),
+            ("Set up safeguards", "Turn on payment alerts and biometric login, and learn how to freeze your card."),
+            ("Check your entitlements", "Use a free benefits calculator, and get advice before big changes."),
+        ],
+        "helpers": [
+            ("Your bank or insurer", "Can add accessibility needs and extra support to your account."),
+            ("Benefits and debt advisers", "Check entitlements and help with claims, appeals and bills."),
+            ("Fraud reporting and safeguarding services", "Take reports of scams and financial abuse."),
+        ],
+        "note": "Financial rules, limits and benefits differ by country and change over time. This page is general information, not financial or legal advice. If you think you've been scammed, contact your bank straight away.",
+    },
 ]
 
 # Long-form guides: body HTML lives in scripts/guides/<slug>.html.
@@ -809,6 +863,12 @@ GUIDES = [
         "topic": "relationships-and-social-life", "published": "2026-12-10", "updated": "2026-12-10",
         "title": "Relationships, social life and inclusion: connection on your terms",
         "description": "A detailed, sourced guide to building friendships, dating, marriage and relationships, accessible social events, communication differences, social expectations and boundaries, and reducing isolation and exclusion.",
+    },
+    {
+        "slug": "accessible-banking-money-and-benefits",
+        "topic": "money-and-financial-services", "published": "2026-12-10", "updated": "2026-12-10",
+        "title": "Accessible banking, money and benefits: tools, rights and scam protection",
+        "description": "A detailed, sourced guide to accessible banking apps, screen-reader-friendly financial services, digital payments and security, budgeting tools, accessible insurance and benefits information, and protection against financial exploitation and scams.",
     },
 ]
 GUIDE_SRC = Path(__file__).resolve().parent / "guides"
