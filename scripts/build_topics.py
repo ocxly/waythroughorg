@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the nine Waythrough topic pages into public/topics/, plus long-form guides from scripts/guides/ into public/guides/, and public/sitemap.xml.
+"""Generate the Waythrough topic pages into public/topics/, plus long-form guides from scripts/guides/ into public/guides/, and public/sitemap.xml.
 
 Edit the TOPICS data below, then run:  python3 scripts/build_topics.py
 Shared look and behaviour come from public/waythrough.css and public/waythrough.js.
@@ -28,6 +28,10 @@ TOPICS = [
             ("Reading and writing", "Dense text, small print or spelling can slow things down, even when understanding is strong."),
             ("Sensory load", "Noise, light, textures or busy spaces can be draining, distracting or painful."),
             ("Time and planning", "Estimating how long things take, or holding many steps in mind at once, can be harder."),
+            ("Working memory", "Holding instructions, numbers or a train of thought in mind while doing something else can be harder, so things slip away mid-task."),
+            ("Focus that varies", "Attention may drift on dull tasks yet lock in deeply on interesting ones. Both are part of how some brains work, not a choice."),
+            ("Coordination", "Handwriting, typing, tying laces or sport may take more effort, especially with dyspraxia (developmental coordination disorder)."),
+            ("Energy and burnout", "Masking, sensory load and constant adjustment can be exhausting, and running on empty for too long can lead to burnout."),
         ],
         "tools": [
             ("Already on many devices", [
@@ -35,18 +39,30 @@ TOPICS = [
                 "Dictation and speech-to-text to capture ideas without typing.",
                 "Focus modes and notification controls to quiet interruptions on your terms.",
                 "Reader views that strip clutter from web pages, with adjustable font, spacing and colors.",
+                "Immersive Reader and similar modes that read text aloud while highlighting it, with line focus and adjustable spacing.",
+                "Location-based reminders that fire when you arrive at or leave a place.",
             ]),
             ("Low-tech and everyday", [
                 "Visual checklists, sticky notes or a whiteboard for steps you can see at a glance.",
                 "Noise-reducing headphones, ear defenders or sunglasses for sensory comfort.",
                 "Body doubling: working alongside someone, in person or online, for gentle structure.",
                 "Colored overlays or tinted paper, if they feel more comfortable to read from.",
+                "An analog clock in each room to make time visible.",
+                "A \"launch pad\" by the door for keys, wallet, phone and bag.",
             ]),
             ("Specialist options", [
                 "Mind-mapping and visual planning software for organizing ideas.",
                 "Dyslexia-friendly reading and writing tools with word prediction and spell support.",
                 "Augmentative and alternative communication (AAC) for times when speaking is hard or not possible.",
                 "Visual timers that show time passing, used only if they reduce pressure rather than add it.",
+                "Word prediction and grammar tools designed for dyslexic writers.",
+                "ADHD coaching or assistive technology training to set up systems that fit you.",
+            ]),
+            ("At school and work", [
+                "Written instructions and to-do lists, which the Job Accommodation Network lists as common ADHD accommodations.",
+                "A quieter workspace, noise-cancelling headphones or white noise.",
+                "Extra time in exams, a reader or scribe, or a separate room.",
+                "Calculators, number lines and extra time for number tasks if you have dyscalculia.",
             ]),
         ],
         "check": [
@@ -54,6 +70,9 @@ TOPICS = [
             "Can you turn off streaks, badges, alerts and sounds you don't want?",
             "Does it work across the devices you already use?",
             "Is there a free trial, and is it easy to cancel?",
+            "Does it work offline, or with a paper backup?",
+            "Is your data private, and can you export it if you switch?",
+            "Will it still work for you on a tired or overloaded day?",
         ],
         "steps": [
             ("Notice the sticking point", "Pick one moment that regularly takes more energy than it should: starting emails, reading long documents, leaving the house on time."),
@@ -64,8 +83,31 @@ TOPICS = [
             ("Occupational therapist", "Can help with routines, sensory needs and practical strategies at home, study or work."),
             ("Specialist teacher or assessor", "Can identify learning differences and recommend reading, writing or exam support."),
             ("Peer communities", "Groups led by neurodivergent people often share the most practical, lived-in tips."),
+            ("GP or primary care doctor", "Usually the first step for a referral to an ADHD or autism assessment, and can check other causes."),
+            ("Psychiatrist or ADHD clinic", "Diagnoses ADHD and starts and monitors medicine, if you choose it."),
+            ("Employer or college disability service", "Arranges reasonable adjustments such as written instructions, quiet space or extra exam time."),
         ],
         "note": "Diagnosis can open doors to support, but you don't need a label to try a tool that helps. Individual experiences vary widely.",
+        "facts": [
+            ("The NHS says dyslexia does not affect intelligence, and that an educational psychologist or specialist teacher, not a doctor, usually carries out a dyslexia assessment.", "NHS: Dyslexia", "https://www.nhs.uk/conditions/dyslexia/"),
+            ("The World Health Organization estimates that about 1 in 127 people were autistic in 2021, and notes that autistic people often have co-occurring conditions such as epilepsy, anxiety, depression and ADHD.", "WHO: Autism fact sheet", "https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders"),
+            ("The NHS notes that ADHD may be recognized less often in women, partly because inattentive symptoms can be harder to spot than hyperactive ones.", "NHS: ADHD in adults", "https://www.nhs.uk/conditions/adhd-adults/"),
+            ("The British Dyslexia Association estimates that around 6% of people have dyscalculia, a specific learning difficulty affecting understanding and processing of numbers.", "British Dyslexia Association: Dyscalculia briefing", "https://cdn.bdadyslexia.org.uk/uploads/documents/Dyscalculia-Briefing-Note-May-2025.pdf"),
+            ("The National Autistic Society links masking, trying to appear non-autistic, to exhaustion, burnout and late or missed diagnosis.", "National Autistic Society: Masking", "https://www.autism.org.uk/advice-and-guidance/behaviour/masking"),
+        ],
+        "faq": [
+            ("Do I need a diagnosis to get help?", "Not to try tools: everything on this page works without one. Some support, such as ADHD medicine, exam arrangements or funded equipment, may need an assessment. Many employers and colleges will discuss adjustments before a diagnosis."),
+            ("Can adults be diagnosed?", "Yes. Many people are diagnosed as adults, often after a child's diagnosis or a period of burnout. In the UK, a GP can refer you; elsewhere, ask your doctor or a psychologist."),
+            ("Is it possible to have more than one condition?", "Yes, and it's common. ADHD, autism, dyslexia, dyspraxia and dyscalculia often overlap, and the NHS and WHO note links with anxiety and depression too."),
+            ("Is a focus timer or productivity app a good idea?", "Only if it reduces pressure. Many people find streaks, badges and alarms stressful. A simple visible clock or a list on paper may work better."),
+            ("What is body doubling?", "Working alongside another person, in person or online, while you each do your own task. Many people find it helps them start and keep going, though research is still limited."),
+            ("Should I tell my employer or school?", "It's your choice. Telling them can unlock reasonable adjustments, and you can share only what's needed. Our work and education guides explain your rights."),
+            ("What's the difference between dyslexia and dyscalculia?", "Dyslexia mainly affects reading and writing; dyscalculia mainly affects understanding numbers. Some people have both."),
+            ("What helps with burnout?", "Reducing demands, more rest, time without masking, and planning within your energy limits. The National Autistic Society suggests energy accounting. Talk to a doctor if it doesn't lift."),
+            ("Can medicine help ADHD?", "For some people, yes. The NHS says ADHD medicines must be started and monitored by a specialist. Medicine is a personal choice, and many people combine it with tools, adjustments and support."),
+            ("Is there free reading and writing software?", "Yes. Text-to-speech, dictation, reader views and spelling tools are built into most phones, tablets and computers at no extra cost."),
+            ("How can I explain my needs to others?", "Keep it practical: say what helps rather than describing a diagnosis, such as \"I work best with written instructions\" or \"Please send me the agenda in advance.\""),
+        ],
     },
     {
         "slug": "memory-and-neurology",
@@ -82,6 +124,10 @@ TOPICS = [
             ("Following a sequence", "Multi-step tasks, like cooking or getting ready, may need prompts along the way."),
             ("Processing speed", "Taking in new information can take longer, especially when tired or rushed."),
             ("Fatigue", "Thinking can be tiring after a brain injury. Mental energy may run out sooner than expected."),
+            ("Word-finding", "Names or the right word may be on the tip of your tongue. After a stroke or brain injury, this can be part of aphasia."),
+            ("Orientation", "Knowing the day, date or where you are can be harder, especially in unfamiliar places or at night."),
+            ("Seizures", "Epilepsy can cause seizures that interrupt awareness, and memory gaps or tiredness afterwards."),
+            ("Changes over time", "Some conditions improve with rehabilitation, some are stable, and some progress, so tools may need updating."),
         ],
         "tools": [
             ("Already on many devices", [
@@ -89,18 +135,30 @@ TOPICS = [
                 "Voice assistants for quick reminders: \"remind me at 3pm to call the pharmacy\".",
                 "Simplified home screens or modes with fewer, larger options (for example Assistive Access on Apple devices).",
                 "Photo albums labelled with names, places and dates.",
+                "Location sharing with people you trust, for an agreed time, if getting lost is a worry.",
+                "Live captions or call transcription so you can reread conversations.",
             ]),
             ("Low-tech and everyday", [
                 "A wall calendar or whiteboard in a spot you pass every day.",
                 "A notebook kept in the same place, for notes from calls and appointments.",
                 "Labelled cupboards and drawers, using words or pictures.",
                 "A daily routine card showing the usual order of the day.",
+                "A large clock that shows the day, date and time, as the NHS suggests for people with dementia.",
+                "Step-by-step cards for routines like making a drink, kept where the task happens.",
             ]),
             ("Specialist options", [
                 "Step-by-step prompting apps that guide routines with words, photos or audio.",
                 "Automatic pill dispensers that unlock doses at set times.",
                 "Locator tags for keys, wallets and bags.",
                 "Seizure-alert devices, chosen with advice from your neurology team.",
+                "Door sensors or sensor lights that switch on as you pass, including at night.",
+                "Personal alarms or watches that call for help, with a clear response plan.",
+            ]),
+            ("Planning and safety", [
+                "A medicines list in your wallet and phone, updated whenever anything changes.",
+                "An ID card with your name, condition and an emergency contact.",
+                "A lasting power of attorney (England and Wales) or advance directive (US), made while you can still decide.",
+                "A seizure or symptom diary to share with your clinicians.",
             ]),
         ],
         "check": [
@@ -108,6 +166,9 @@ TOPICS = [
             "Who else, if anyone, can see or change your reminders and information?",
             "What happens if the battery dies or the internet drops?",
             "Can a trusted person help set it up and keep it updated, if you want that?",
+            "Does it still work if you forget it exists, such as an automatic light or alarm?",
+            "Have you talked openly with family about any tracking or monitoring?",
+            "Is there a non-electronic backup for the most important information?",
         ],
         "steps": [
             ("Choose one anchor", "Pick one place for plans, such as a phone calendar or a wall calendar, and use only that."),
@@ -118,8 +179,31 @@ TOPICS = [
             ("Neuropsychologist", "Can assess memory and thinking, and suggest strategies matched to your strengths."),
             ("Occupational therapist", "Can help adapt routines, set up prompts and make the home easier to navigate."),
             ("Pharmacist", "Can advise on medication timing and organizers, and check reminders match your prescription."),
+            ("Speech and language therapist", "Helps with aphasia and other communication changes after stroke or brain injury."),
+            ("Memory service or neurology nurse", "Gives diagnosis, follow-up and practical advice for dementia, epilepsy, MS and Parkinson's."),
+            ("Carers' support services", "Offer breaks, advice and groups for family members and friends who help."),
         ],
         "note": "Reminders can fail or be dismissed, and they do not confirm that a dose was taken. They are not a substitute for clinical advice.",
+        "facts": [
+            ("The NHS FAST test for stroke: Face drooping, Arm weakness, Speech problems, Time to call 999. Call even if symptoms stop.", "NHS: Stroke symptoms", "https://www.nhs.uk/conditions/stroke/symptoms/"),
+            ("The CDC advises calling 911 if a seizure lasts longer than 5 minutes, another follows soon after, or it is someone's first seizure.", "CDC: First aid for seizures", "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"),
+            ("The World Health Organization estimates 57 million people were living with dementia worldwide in 2021, and says dementia is not an inevitable part of ageing.", "WHO: Dementia fact sheet", "https://www.who.int/news-room/fact-sheets/detail/dementia"),
+            ("Headway says fatigue is one of the most common effects of brain injury, and that you can't push your way through it.", "Headway: Fatigue", "https://www.headway.org.uk/about-brain-injury/individuals/effects-of-brain-injury/fatigue/"),
+            ("The Alzheimer's Association says six in 10 people living with dementia will wander at least once.", "Alzheimer's Association: Wandering", "https://www.alz.org/help-support/caregiving/stages-behaviors/wandering"),
+        ],
+        "faq": [
+            ("Is forgetfulness just part of getting older?", "Some changes are common with age, but the WHO says dementia is not an inevitable part of ageing. If memory changes worry you or others, talk to a doctor."),
+            ("How do I choose between a paper and a phone calendar?", "Choose the one you will check every day. Paper is visible and never runs out of battery; a phone can send alerts. Many people use one main system with a simple backup."),
+            ("Can someone else see or edit my reminders?", "Only if you share them. Shared calendars can help, but decide together who can see and who can change things."),
+            ("What should I do if someone has a seizure?", "Stay with them, move hard objects away, turn them on their side if lying down, and time the seizure. Don't hold them down or put anything in their mouth. See the guide for when to call an ambulance."),
+            ("Is it safe to keep driving?", "It depends on the condition and the person. In the UK you must tell the DVLA about conditions that affect driving; in the US, rules are set by each state. Ask your doctor."),
+            ("What is a lasting power of attorney?", "In England and Wales, a legal document that lets you choose who can make decisions for you if you can't. You must make it while you have mental capacity, and it must be registered."),
+            ("How can I manage mental fatigue?", "Keep a fatigue diary, spread demanding tasks out, rest before you're exhausted, and do one thing at a time. See the guide's section on pacing."),
+            ("How do I support a family member without taking over?", "Do things with them rather than for them, set up prompts together, and agree openly on any monitoring. Look after your own health too."),
+            ("Do medication reminders prove a dose was taken?", "No. Reminders can be dismissed or missed. Pill organizers that show empty compartments, or a log, give a better check. Never double up a dose without advice."),
+            ("What is the Herbert Protocol?", "A UK police scheme where families record key details about a person with dementia in advance, so police can act quickly if they go missing."),
+            ("What if my memory is affected by a medicine?", "Tell your doctor or pharmacist. They can review your medicines; don't stop or change them yourself."),
+        ],
     },
     {
         "slug": "vision",
@@ -136,6 +220,10 @@ TOPICS = [
             ("Getting around", "Steps, kerbs, obstacles and unfamiliar places may need different cues."),
             ("Light and glare", "Bright light, dim rooms or reflections can make a big difference to what's visible."),
             ("Recognizing things", "Faces, colors, money or packaging may be identified through other means."),
+            ("Screens and apps", "Small text, low contrast and buttons without labels can make devices hard to use without the right settings."),
+            ("Cooking and daily tasks", "Measuring, reading dials and checking food may need tactile, talking or high-contrast tools."),
+            ("Medicines and labels", "Small print on medicines and packaging can be hard or impossible to read safely."),
+            ("Changing vision", "Sight can change gradually or suddenly, so the tools that work may change over time."),
         ],
         "tools": [
             ("Already on many devices", [
@@ -143,18 +231,30 @@ TOPICS = [
                 "Zoom, magnifier and larger text settings.",
                 "Dark mode, color filters, increased contrast and reduced transparency.",
                 "Camera-based magnifier apps for reading menus, labels and post.",
+                "Free NVDA screen reader for Windows, and ChromeVox on Chromebooks.",
+                "Screen curtain or similar privacy settings that blank the display while you use a screen reader.",
             ]),
             ("Low-tech and everyday", [
                 "Good task lighting and anti-glare filters or tinted glasses.",
                 "Tactile bump dots and high-contrast tape on appliances and steps.",
                 "Bold-lined paper and thick black pens.",
                 "A white cane or guide dog, with orientation and mobility training.",
+                "Liquid level indicators that beep when a cup is nearly full.",
+                "Contrasting plates, cups and chopping boards.",
             ]),
             ("Specialist options", [
                 "Refreshable braille displays that work with phones and computers.",
                 "Desktop video magnifiers (CCTVs) for reading print and handwriting.",
                 "OCR and AI description apps that read printed text or describe scenes.",
                 "Talking devices such as scales, thermometers and labelling systems.",
+                "Talking label systems that let you record a note onto a sticker.",
+                "Free currency readers through the US Currency Reader Program.",
+            ]),
+            ("Free books and information", [
+                "US: the National Library Service lends braille and talking books free, by mail or download.",
+                "UK: RNIB's Talking Books service is free, with over 34,000 titles.",
+                "Ask banks, doctors and councils for letters in large print, braille, audio or accessible digital formats.",
+                "The Marrakesh Treaty lets accessible books cross borders between countries that have joined.",
             ]),
         ],
         "check": [
@@ -162,6 +262,9 @@ TOPICS = [
             "Can you set it up independently, or will you need help the first time?",
             "Is there training available, especially for braille or screen readers?",
             "How does it perform in the lighting where you'll actually use it?",
+            "Does the app work fully with VoiceOver, TalkBack or NVDA, not just partly?",
+            "Can you get support or repairs locally?",
+            "If it uses AI, how will you double-check results that matter?",
         ],
         "steps": [
             ("Explore display settings", "Try text size, bold text, contrast and zoom on the device you use most."),
@@ -172,8 +275,31 @@ TOPICS = [
             ("Rehabilitation or vision support worker", "Can teach daily-living skills and recommend equipment."),
             ("Orientation and mobility specialist", "Can teach safe travel with a cane or other aids."),
             ("Optometrist or low-vision clinic", "Can assess vision and prescribe magnifiers and other optical aids."),
+            ("Assistive technology trainer", "Teaches screen readers, magnifiers, braille displays and apps."),
+            ("Guide dog and mobility organizations", "Assess for guide dogs and offer mobility training and support."),
+            ("Sight loss charities", "Run helplines, peer groups and emotional support; RNIB's helpline in the UK is 0303 123 9999."),
         ],
         "note": "AI descriptions and OCR can be wrong. Do not use them as your sole navigation or safety guide.",
+        "facts": [
+            ("The World Health Organization estimates at least 2.2 billion people have a near or distance vision impairment, and at least 1 billion of these cases could have been prevented or are yet to be addressed.", "WHO: Blindness and vision impairment", "https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment"),
+            ("The NHS advises going to A&E or calling 999 if you suddenly can't see from one or both eyes.", "NHS: Vision loss", "https://www.nhs.uk/conditions/vision-loss/"),
+            ("US Social Security treats you as blind if your vision can't be corrected to better than 20/200 in your better eye, or your visual field is 20 degrees or less.", "SSA: If you are blind or have low vision", "https://www.ssa.gov/pubs/EN-05-10052.pdf"),
+            ("Under the ADA, a service animal is a dog individually trained to do work or perform tasks for a person with a disability; staff may ask only two questions.", "ADA.gov: Service animals", "https://www.ada.gov/resources/service-animals-2010-requirements/"),
+            ("In the UK, a red band on any type of cane shows the user also has hearing loss.", "Guide Dogs UK: What type of cane do I need?", "https://www.guidedogs.org.uk/getting-support/information-and-advice/life-skills/getting-around-safely/what-type-of-cane-do-i-need/"),
+        ],
+        "faq": [
+            ("Which screen reader should I start with?", "The one already on your device: VoiceOver on Apple, TalkBack on Android, Narrator on Windows. NVDA is a free alternative for Windows. Use the built-in tutorial."),
+            ("Is it too late to learn braille?", "No. People learn braille at any age. Many use it for labels and short notes even if they read longer texts by audio."),
+            ("Are AI description apps reliable?", "They are very useful, but they can be confidently wrong. Double-check anything important, such as medicine labels, and never rely on them alone to cross roads."),
+            ("Should I register as sight impaired?", "In the UK, the NHS says registering helps you access local low vision services and apply for benefits. It's your choice."),
+            ("What's the difference between a long cane and a symbol cane?", "A long cane is swept in front to detect obstacles and needs training. A symbol cane mainly tells others you have sight loss."),
+            ("How do I recognize money?", "In the UK, polymer £10, £20 and £50 notes have raised dots and different sizes. In the US, free currency readers and the EyeNote app can identify notes."),
+            ("I'm seeing things that aren't there. What is happening?", "People who lose a lot of sight can develop Charles Bonnet syndrome. The NHS says it isn't a mental health problem. Tell your doctor, especially if it upsets you."),
+            ("How can I help someone with sight loss?", "Ask before helping, introduce yourself, describe what's around, offer your arm rather than grabbing theirs, and never move or touch a guide dog or cane without asking."),
+            ("Can I get books in braille or audio for free?", "Yes. In the US, the National Library Service lends braille and talking books free. In the UK, RNIB's Talking Books service is free."),
+            ("What is a low vision clinic?", "A service that assesses how you use your remaining sight and prescribes magnifiers, lighting and other aids. Ask your optometrist or doctor for a referral."),
+            ("Can I still work with sight loss?", "Yes. Screen readers, magnifiers and accessible documents are common workplace adjustments. In the UK, Access to Work can help pay for equipment and support."),
+        ],
     },
     {
         "slug": "hearing",
@@ -190,6 +316,10 @@ TOPICS = [
             ("Alerts", "Doorbells, alarms, timers and announcements may be missed if they rely on sound."),
             ("Media and events", "Videos, films, lectures and meetings may need captions or interpretation."),
             ("Listening fatigue", "Concentrating to follow speech can be tiring over a long day."),
+            ("Tinnitus", "Ringing, buzzing or hissing that doesn't come from outside can affect sleep, focus and mood."),
+            ("Sound sensitivity", "Some everyday sounds may feel too loud or painful, even with hearing loss."),
+            ("Health appointments", "Spoken-only phone booking, name calling in waiting rooms and masks can shut people out."),
+            ("Language and identity", "Deaf people who sign may need information in their first language, not just captions in a second one."),
         ],
         "tools": [
             ("Already on many devices", [
@@ -197,18 +327,30 @@ TOPICS = [
                 "Sound recognition that alerts you to alarms, doorbells or a baby crying.",
                 "Flash or vibration for notifications.",
                 "Video calls for sign-language conversations, and text-based messaging.",
+                "Volume limits and headphone alerts that warn when listening is loud enough to harm hearing.",
+                "Live transcription apps for in-person conversations.",
             ]),
             ("Low-tech and everyday", [
                 "Choosing seats with a clear view of faces and away from noise.",
                 "Asking speakers to face you, rephrase rather than repeat, and share notes.",
                 "A notepad or phone notes app for quick written exchanges.",
                 "Agreeing simple signs or gestures with family and friends.",
+                "A notepad or whiteboard for key words, times and addresses.",
+                "Filtered earplugs for concerts and loud places.",
             ]),
             ("Specialist options", [
                 "Hearing aids and cochlear implants, with individual professional support.",
                 "Hearing loops and personal FM or Bluetooth microphones.",
                 "Vibrating or flashing alarm clocks, smoke alarms and doorbells.",
                 "Professional sign-language interpreters and live human captioning (CART).",
+                "Over-the-counter hearing aids in the US for adults with perceived mild to moderate hearing loss.",
+                "Speech-to-text reporters, lipspeakers and deafblind interpreters.",
+            ]),
+            ("Communication access", [
+                "Ask health services to record your communication needs; in England, the NHS Accessible Information Standard requires them to.",
+                "Book qualified sign language interpreters early and send materials in advance.",
+                "Relay services for phone calls, and emergency text services where available.",
+                "Lipreading classes to learn skills and tactics.",
             ]),
         ],
         "check": [
@@ -216,6 +358,9 @@ TOPICS = [
             "How accurate are the captions in the accents and settings you'll use them in?",
             "Will it alert you while you're asleep, if that matters for safety?",
             "Can you book qualified interpreters, and who pays for them in that setting?",
+            "Have you had a proper hearing test, not just an online check?",
+            "If you're buying hearing aids, is there a trial period and aftercare?",
+            "Is the solution something you can use in noisy places, not just at home?",
         ],
         "steps": [
             ("Turn on captions", "Enable live captions on one device and try them on a video or call."),
@@ -226,8 +371,28 @@ TOPICS = [
             ("Audiologist", "Can test hearing and fit and adjust hearing aids or other devices."),
             ("Deaf-led organizations", "Can connect you with sign-language classes, community and advocacy."),
             ("Interpreting and captioning services", "Can provide qualified interpreters and human captioners for events and appointments."),
+            ("ENT doctor", "Investigates ear conditions and urgent problems such as sudden hearing loss."),
+            ("Hearing therapist or lipreading teacher", "Teaches communication tactics, lipreading and ways to cope with tinnitus."),
+            ("Deaf organizations and clubs", "Offer community, sign language events and advocacy."),
         ],
         "note": "Automatic captions can miss words and meaning. They do not replace requested sign-language access or a qualified interpreter.",
+        "facts": [
+            ("The World Health Organization estimates over 5% of the world's population, about 430 million people, need rehabilitation for disabling hearing loss, rising to over 700 million by 2050.", "WHO: Deafness and hearing loss", "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss"),
+            ("The NHS advises an urgent GP appointment or NHS 111 for sudden hearing loss, as it may need to be treated quickly.", "NHS: Hearing loss", "https://www.nhs.uk/conditions/hearing-loss/"),
+            ("The WHO says you can listen at 80 dB for up to 40 hours a week safely, but only about 4 hours a week at 90 dB.", "WHO: Safe listening", "https://who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening"),
+            ("The British Sign Language Act 2022 recognizes BSL as a language of Great Britain in its own right.", "legislation.gov.uk: British Sign Language Act 2022", "https://www.legislation.gov.uk/ukpga/2022/34"),
+            ("In the US, over-the-counter hearing aids have been allowed since October 17, 2022, for adults 18 and older with perceived mild to moderate hearing loss.", "FDA: OTC hearing aids", "https://www.fda.gov/medical-devices/hearing-aids/otc-hearing-aids-what-you-should-know"),
+        ],
+        "faq": [
+            ("Should I say deaf, Deaf or hard of hearing?", "Ask the person. Many culturally Deaf people who use sign language write Deaf with a capital D. Others prefer hard of hearing or person with hearing loss."),
+            ("How do I know if I need a hearing test?", "If you often ask people to repeat themselves, turn the TV up, or struggle in noisy places, get tested. Some UK pharmacies and opticians offer free tests."),
+            ("Are over-the-counter hearing aids right for me?", "In the US, they're for adults with perceived mild to moderate loss. The FDA says to see a professional instead if you have ear pain, sudden changes, dizziness or loss in only one ear."),
+            ("What helps with tinnitus?", "The NHS suggests avoiding total silence, relaxation and good sleep habits. CBT, tinnitus counseling and hearing aids can help. See a GP if it's constant or getting worse."),
+            ("What should I do about sudden hearing loss?", "Get urgent medical help the same day. In the UK, the NHS advises an urgent GP appointment or NHS 111."),
+            ("Can a business make me bring my own interpreter?", "In the US, the ADA says covered entities generally can't require you to bring someone to interpret, with narrow exceptions such as emergencies."),
+            ("How can I protect my hearing?", "The WHO suggests keeping device volume at or below 60%, using noise-cancelling headphones, wearing earplugs in loud places and taking listening breaks."),
+            ("Where can I find the technology guide?", "Our companion guide, How to overcome hearing barriers with technology, covers captions, relay, hearing aids, implants and visual alerts in detail."),
+        ],
     },
     {
         "slug": "communication",
@@ -244,6 +409,10 @@ TOPICS = [
             ("Being understood", "Speech that others find hard to follow, especially on the phone or in noise."),
             ("Time pressure", "Conversations that move faster than you can respond."),
             ("Changing needs", "Speech that varies with fatigue, stress or a progressive condition."),
+            ("Phone calls", "Calls remove gestures, writing and time to prepare, so they are often the hardest situation."),
+            ("Being interrupted", "Others finishing sentences, talking over or guessing can make communication harder, not easier."),
+            ("Fluctuating speech", "Speech may be possible at some times and not others, depending on stress, fatigue or health."),
+            ("Being taken seriously", "People may wrongly assume that a speech difference means a difference in understanding."),
         ],
         "tools": [
             ("Already on many devices", [
@@ -251,18 +420,30 @@ TOPICS = [
                 "Saved phrases and keyboard shortcuts for things you say often.",
                 "Voice banking or personal voice features that create a synthetic voice from recordings of your own.",
                 "Messaging and video calls with live captions for the other person.",
+                "Live Speech on Apple devices to type and have your words spoken in calls and in person.",
+                "Personal Voice on recent Apple devices to create a synthesized voice that sounds like you.",
             ]),
             ("Low-tech and everyday", [
                 "Communication boards with letters, words, symbols or photos.",
                 "A pen and pad, or a card explaining how best to communicate with you.",
                 "Yes/no cards and pointing to choices.",
                 "Agreeing signals with family and close friends.",
+                "A card explaining how you communicate, such as \"I have aphasia. Please give me time.\"",
+                "Pen and paper, or a wipe-clean board, always within reach.",
             ]),
             ("Specialist options", [
                 "Dedicated AAC apps and devices with symbol or text vocabularies.",
                 "Eye-gaze access for selecting words by looking at them.",
                 "Switches that let a small movement select from a scanning menu.",
                 "Message banking: recording your own phrases to use later.",
+                "Voice banking and message banking before speech changes, for example with motor neurone disease or before a laryngectomy.",
+                "Speech-to-Speech relay in the US, reached by dialing 711.",
+            ]),
+            ("For communication partners", [
+                "Wait, without finishing sentences; STAMMA says to be patient and simply listen.",
+                "Make it visual: write key words, point, draw or show photos.",
+                "Check what you understood: \"So you mean tomorrow?\"",
+                "Talk to the person, not their companion, and never use their device without permission.",
             ]),
         ],
         "check": [
@@ -270,6 +451,9 @@ TOPICS = [
             "Can it be used quickly enough for everyday conversation?",
             "Is the voice one you are comfortable with?",
             "Is there a low-tech backup for when a device needs charging or breaks?",
+            "Can you communicate urgent needs, such as pain, quickly?",
+            "Do the people around you know how to use your system?",
+            "Is vocabulary backed up, and is there a printed board for emergencies?",
         ],
         "steps": [
             ("Note your common phrases", "Write down ten things you say most often, then save them in a phrase app or on a card."),
@@ -280,8 +464,31 @@ TOPICS = [
             ("Speech and language therapist", "Can assess communication and recommend AAC and strategies."),
             ("AAC specialist service", "Can trial and set up high-tech systems, including eye gaze."),
             ("Voice banking support", "Specialist teams can help record your voice early if speech may change."),
+            ("Specialized AAC service", "Assesses for complex communication aids, including eye gaze and switch access."),
+            ("Occupational therapist", "Helps with positioning and mounting so you can reach your device reliably."),
+            ("Peer groups and AAC users", "Experienced users share practical tips that professionals may not know."),
         ],
         "note": "If a progressive condition may affect your speech, ask about voice and message banking early, while recording is easier.",
+        "facts": [
+            ("ASHA, the American Speech-Language-Hearing Association, says the idea that AAC stops people talking or slows language development is false.", "ASHA: Augmentative and alternative communication", "https://www.asha.org/public/speech/disorders/aac/"),
+            ("The NHS says stroke is the most common cause of aphasia, and that aphasia is treated with speech and language therapy.", "NHS: Aphasia", "https://www.nhs.uk/conditions/aphasia/"),
+            ("The NHS estimates stammering affects around 1 in 50 adults, and around 1 in 12 young children go through a phase of stammering.", "NHS: Stammering", "https://www.nhs.uk/conditions/stammering/"),
+            ("The Royal College of Speech and Language Therapists says voice and message banking are best done before speech changes significantly.", "RCSLT: Voice banking", "https://rcslt.org/speech-and-language-therapy/clinical-information/voice-banking"),
+            ("In the UK, deaf, hard of hearing and speech-impaired people can text 999 after registering for emergencySMS by texting \"register\" to 999.", "Relay UK: Contact 999", "https://www.relayuk.bt.com/how-to-use-relay-uk/contact-999-using-relay-uk.html"),
+        ],
+        "faq": [
+            ("Will AAC stop my child from learning to talk?", "No. ASHA says this is a myth, and that AAC can actually help with speech and language development."),
+            ("Do I need to prove certain skills before getting AAC?", "No. People learn AAC by using it, and starting early is usually better."),
+            ("What's the difference between aphasia and dysarthria?", "Aphasia affects language: finding, understanding, reading and writing words. Dysarthria affects the muscles used for speech, so language itself is usually unaffected."),
+            ("How should I talk to someone who stammers?", "Be patient and listen, don't finish their sentences or give advice like \"slow down\", and keep natural eye contact."),
+            ("What is voice banking?", "Recording your voice so a communication device can speak in a synthetic version of it. Message banking records specific phrases in your own voice."),
+            ("Is \"nonverbal\" the right word?", "Many people prefer \"nonspeaking\" or \"minimally speaking\", because they use words through AAC or writing. Ask the person what they prefer."),
+            ("How can I make phone calls without speaking?", "Use typing-to-speech features, AAC apps that speak into calls, relay services, or switch to text and email where possible."),
+            ("Do services have to accept AAC?", "In the US, the ADA covers speech disabilities. In the UK, the Equality Act requires reasonable adjustments, and the NHS in England must meet communication needs."),
+            ("Can I use AAC only some of the time?", "Yes. Many people speak at some times and use AAC at others, depending on energy, stress or the situation. Using AAC doesn't mean speech was ever faked."),
+            ("What is a communication passport?", "A short document, often with photos, that explains how someone communicates and what helps. It's useful for hospitals, schools and new carers."),
+            ("How do I contact emergency services if I can't speak?", "In the UK, register for emergencySMS by texting \"register\" to 999, or use Relay UK with 18000. In the US, check whether text-to-911 works where you live."),
+        ],
     },
     {
         "slug": "shoulders-arms-and-hands",
@@ -298,6 +505,10 @@ TOPICS = [
             ("Precision", "Small buttons, touchscreens and handwriting can be hard with tremor or reduced dexterity."),
             ("Reach", "High shelves, back fastenings or using both hands at once may not be practical."),
             ("Repetition", "Typing, scrolling or clicking for long periods can cause pain or fatigue."),
+            ("Twisting and pinching", "Jars, keys, taps and buttons often need movements that arthritis or weakness make painful."),
+            ("Typing and touchscreens", "Keyboards, mice and small touch targets can cause strain, or be hard with tremor or limited movement."),
+            ("Dressing and grooming", "Fastenings, laces, hair and nails need reach and fine control."),
+            ("Pain and endurance", "Even when a movement is possible, repeating it can build pain or fatigue through the day."),
         ],
         "tools": [
             ("Already on many devices", [
@@ -305,18 +516,30 @@ TOPICS = [
                 "Touch accommodations: adjust hold duration, ignore repeated touches, or use a single tap.",
                 "Sticky keys, slow keys and keyboard shortcuts.",
                 "On-screen shortcuts such as AssistiveTouch or the Accessibility Menu.",
+                "Switch Control (Apple) and Switch Access (Android) to control devices with any reliable movement.",
+                "AssistiveTouch or the Android Accessibility Menu for on-screen buttons instead of gestures.",
             ]),
             ("Low-tech and everyday", [
                 "Wide-grip cutlery, pens and kitchen tools.",
                 "Jar openers, tap turners and key turners.",
                 "Dressing aids such as button hooks, zip pulls and long-handled shoehorns.",
                 "Non-slip mats to hold items steady.",
+                "Built-up or padded handles for cutlery, pens and toothbrushes.",
+                "Lever taps and door handles instead of round knobs.",
             ]),
             ("Specialist options", [
                 "Switch access to control devices with one or two simple movements.",
                 "Adaptive keyboards, keyguards, trackballs and head or mouth pointers.",
                 "Arm supports and mounts for phones and tablets.",
                 "Prosthetics as optional, individualized tools, not a requirement for independence or belonging.",
+                "Eye-gaze cameras for people with little or no hand movement.",
+                "Body-powered, myoelectric or activity-specific prostheses, if you want one.",
+            ]),
+            ("At the desk", [
+                "OSHA recommends wrists in line with forearms, elbows close to the body and the top of the monitor at or just below eye level.",
+                "Trackballs, vertical mice and compact or one-handed keyboards.",
+                "Dictation and keyboard shortcuts to cut keystrokes.",
+                "Breaks and changes of activity, which UK employers must make sure display screen workers can take.",
             ]),
         ],
         "check": [
@@ -324,6 +547,9 @@ TOPICS = [
             "Can it be positioned where you can actually reach it?",
             "How does it work when you're tired, or on a bad pain day?",
             "Can you try it before buying?",
+            "Can you try it before buying, or return it if it doesn't suit you?",
+            "Will it work on both good and bad days?",
+            "Does it make another movement harder, such as a heavy weighted utensil tiring your shoulder?",
         ],
         "steps": [
             ("Try voice for one task", "Use dictation for messages or voice control to open apps for a few days."),
@@ -334,8 +560,31 @@ TOPICS = [
             ("Occupational therapist", "Can assess everyday tasks and recommend aids, splints and adaptations."),
             ("Hand therapist or physiotherapist", "Can help with pain, strength and joint protection."),
             ("Prosthetist", "Can discuss whether a prosthesis would help, and fit and adjust it."),
+            ("Hand therapist", "Specializes in hand, wrist and elbow conditions, including splints."),
+            ("Prosthetist", "Designs, fits and maintains prostheses."),
+            ("Assistive technology specialist", "Sets up voice control, switches, eye gaze and alternative keyboards."),
         ],
         "note": "Fit, positioning, fatigue and the environment matter as much as a feature list.",
+        "facts": [
+            ("The NHS says RSI can affect shoulders, elbows, forearms, wrists, hands and fingers, and often gets better on its own; resting for more than a few days can make the area weaker.", "NHS: Repetitive strain injury", "https://www.nhs.uk/conditions/repetitive-strain-injury-rsi/"),
+            ("Mayo Clinic advises using larger joints, avoiding tight pinching and using aids such as padded handles and jar openers to protect arthritic hands.", "Mayo Clinic: Joint protection", "https://mayoclinic.org/diseases-conditions/arthritis/in-depth/joint-protection/art-20546794"),
+            ("In Great Britain, the Health and Safety Executive says employers must assess display screen workstations, provide breaks or changes of activity, training, and an eye test if asked.", "HSE: Display screen equipment", "https://www.hse.gov.uk/msd/dse/index.htm"),
+            ("The MSD Manual says body-powered prostheses are the most often prescribed, being relatively affordable, durable and lower maintenance.", "MSD Manual: Options for limb prostheses", "https://www.msdmanuals.com/professional/special-subjects/limb-prosthetics/options-for-limb-prostheses"),
+            ("The National Tremor Foundation suggests resting elbows on the table, raising your plate and using two-handled or weighted cups to make eating and drinking easier.", "National Tremor Foundation: Helpful hints", "https://tremor.org.uk/helpful-hints"),
+        ],
+        "faq": [
+            ("Can I use my phone without using my hands?", "Yes. Voice Control (Apple), Voice Access (Android) and voice access (Windows) let you control the whole device by speaking."),
+            ("What's a switch?", "A button you can press with any reliable movement, such as your head, chin, knee or foot, to select items on a screen as they're highlighted."),
+            ("How do I stop my RSI getting worse?", "Keep active within limits, change how you work, take breaks, set up your workstation well, and see a GP if it isn't improving. In many UK areas you can refer yourself to physiotherapy."),
+            ("Do I need a prosthesis?", "No. A prosthesis is a choice. Many people with limb differences are fully independent without one, using adapted techniques and tools."),
+            ("Where can I buy daily living aids?", "Many simple aids are sold in ordinary shops and online. An occupational therapist can recommend what fits, and some equipment may be provided after an assessment."),
+            ("What helps with tremor when eating?", "Sit at a table, rest your elbows on it, raise the plate, and try weighted cutlery or two-handled cups."),
+            ("Can my employer help?", "Yes. Employers must consider reasonable adjustments such as voice recognition software or alternative keyboards. Access to Work (UK) can help pay."),
+            ("Is pain in my arm ever an emergency?", "Sudden weakness or numbness in one arm, especially with a drooping face or slurred speech, can be a stroke. Call your emergency number."),
+            ("Is voice control accurate enough for work?", "For many people, yes, especially with a good headset microphone and some practice. Combining voice with a few keyboard shortcuts or a switch often works best."),
+            ("What are universal cuffs?", "Straps that fit around the hand and hold a utensil, pen or tool, so you don't need to grip it."),
+            ("How can I make my desk more comfortable?", "Keep wrists in line with forearms, elbows close and supported, and the top of the monitor at or just below eye level, as OSHA recommends. Take regular breaks."),
+        ],
     },
     {
         "slug": "spine-and-mobility",
@@ -352,6 +601,10 @@ TOPICS = [
             ("Positioning and comfort", "Seating and posture affect pain, skin health, breathing and energy."),
             ("Reaching controls", "Light switches, doors and appliances may be out of reach or hard to operate."),
             ("Transfers", "Moving between bed, chair, car and toilet may need equipment or assistance."),
+            ("Transfers", "Moving between a bed, chair, toilet or car can be the hardest and riskiest part of the day."),
+            ("Pressure and skin", "Sitting or lying for long periods can cause pressure ulcers if position isn't changed."),
+            ("Steps and surfaces", "Steps, kerbs, slopes, gravel and broken pavements can block routes entirely."),
+            ("Equipment breakdowns", "A broken chair or flat battery can leave you stuck, so repairs matter."),
         ],
         "tools": [
             ("Already on many devices", [
@@ -359,18 +612,30 @@ TOPICS = [
                 "Switch control and voice control for phones and computers.",
                 "Maps with wheelchair-accessible route options, where available.",
                 "Phone mounts that attach to wheelchairs or beds.",
+                "Map apps with step-free or wheelchair-accessible routes where available.",
+                "Voice assistants to control lights, heating and doors without moving.",
             ]),
             ("Low-tech and everyday", [
                 "Grab rails, reachers and lever-style handles.",
                 "Portable ramps and threshold ramps.",
                 "Transfer boards and turning aids.",
                 "Rearranging rooms to keep everyday items within reach.",
+                "Transfer boards, bed levers and raised toilet seats.",
+                "Pressure-relief cushions, chosen with an assessment.",
             ]),
             ("Specialist options", [
                 "Manual and powered wheelchairs, with individually assessed seating.",
                 "Pressure-relief cushions and mattresses.",
                 "Environmental control systems for doors, windows, beds and TVs.",
                 "Hoists, standing frames and wheelchair-accessible vehicles.",
+                "Power-assist add-ons for manual wheelchairs.",
+                "Tilt-in-space, recline and seat raise on powered chairs.",
+            ]),
+            ("Funding and parking", [
+                "England: eligible wheelchair users have a legal right to a personal wheelchair budget, since December 2019.",
+                "US: Medicare Part B covers medically necessary wheelchairs and scooters with a face-to-face exam and prescription.",
+                "England: Blue Badge parking for people who meet the criteria, including some with non-visible conditions.",
+                "EU: the EU parking card should be recognized in all EU countries.",
             ]),
         ],
         "check": [
@@ -378,6 +643,9 @@ TOPICS = [
             "Will it fit through your doors, into your car and onto transport you use?",
             "Who repairs it, and how quickly, if it breaks?",
             "What's the backup if a powered device or smart control fails?",
+            "Will it fit through your doors, into your car and onto local transport?",
+            "Who repairs it, and how quickly?",
+            "Has someone checked the fit, height or seating for your body?",
         ],
         "steps": [
             ("Map one barrier", "Note one place at home where reaching or moving is hardest."),
@@ -388,8 +656,32 @@ TOPICS = [
             ("Wheelchair and seating service", "Can assess, prescribe and adjust wheelchairs and seating."),
             ("Occupational therapist", "Can advise on home adaptations, transfers and equipment."),
             ("Physiotherapist", "Can help with posture, movement, strength and pain management."),
+            ("Wheelchair service and seating specialists", "Assess, prescribe and maintain wheelchairs and specialist seating."),
+            ("Tissue viability nurse", "Advises on pressure care, cushions and mattresses."),
+            ("Spinal cord injury team", "Provides specialist care, including bladder, bowel and skin care."),
         ],
         "note": "Map access information can be outdated. Check important details with the venue or transport provider and plan alternatives where possible.",
+        "facts": [
+            ("The NHS advises calling 999 or going to A&E if back pain comes with numbness around the genitals or bottom, bladder or bowel changes, or weakness or numbness in both legs.", "NHS: Back pain", "https://www.nhs.uk/conditions/back-pain/"),
+            ("The NHS advises changing position regularly and checking skin every day to help prevent pressure ulcers.", "NHS: Pressure ulcers", "https://www.nhs.uk/conditions/pressure-sores/"),
+            ("NHS physiotherapy guidance says a walking stick handle should be at wrist height, held in the hand opposite the weaker leg.", "South Tees NHS: How to use walking sticks", "https://www.southtees.nhs.uk/resources/how-to-use-walking-sticks/"),
+            ("US ADA Standards set a maximum ramp slope of 1:12, a 30-inch maximum rise per run and handrails on both sides when the rise is more than 6 inches.", "US Access Board: Ramps and curb ramps", "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"),
+            ("Medicare Part B usually leaves you paying 20% of the approved amount for a wheelchair or scooter after the deductible, if the supplier accepts assignment.", "Medicare.gov: Wheelchairs and scooters", "https://www.medicare.gov/coverage/wheelchairs-scooters"),
+        ],
+        "faq": [
+            ("Is it okay to use a wheelchair if I can walk?", "Yes. Many people use a wheelchair part-time, for long distances or on tired days, so they can save energy for what matters."),
+            ("How do I get a wheelchair?", "In England, ask your GP or therapist about a referral to the NHS wheelchair service. In the US, Medicare, Medicaid or insurance may cover one with a prescription."),
+            ("What height should my walking stick be?", "The handle should be at wrist height when you stand straight with your arms by your sides. Ask a physiotherapist to check."),
+            ("Which hand should I hold my stick in?", "The hand opposite your weaker or painful leg."),
+            ("How can I prevent pressure sores?", "Change position regularly, use a properly assessed cushion, check your skin daily, and get help early for red, hot or broken skin."),
+            ("What is a Changing Places toilet?", "An accessible toilet with a hoist and adult-sized changing bench, for people who need more space and equipment than a standard accessible toilet."),
+            ("What should I do if my wheelchair breaks?", "Contact your approved repairer or supplier straight away, ask about a loan chair, and keep the repair number with you."),
+            ("When is back pain an emergency?", "With numbness around the genitals or bottom, new bladder or bowel problems, or weakness or numbness in both legs. Call your emergency number."),
+            ("Can I use a mobility scooter on the road?", "Rules differ by country and by type of scooter. Check your national rules before using a scooter on roads or pavements."),
+            ("What should I check before a long journey in my wheelchair?", "Charge batteries, check tyres and brakes, pack tools and a puncture kit, and carry details of your chair's weight, size and battery type if flying."),
+            ("Who can help me choose the right cushion?", "A wheelchair service, occupational therapist or tissue viability nurse can assess your pressure care needs and recommend a cushion."),
+            ("Can a ramp be too steep?", "Yes. US ADA Standards set a maximum slope of 1:12 for ramps in public buildings, and gentler slopes are easier for most people."),
+        ],
     },
     {
         "slug": "energy-and-pain",
@@ -406,6 +698,10 @@ TOPICS = [
             ("Pain", "Ongoing pain can affect sleep, concentration, mood and movement."),
             ("Unpredictability", "Good and bad days can be hard to plan around, for you and for others."),
             ("Being believed", "Invisible symptoms are sometimes doubted, which adds its own strain."),
+            ("Post-exertional malaise", "With ME/CFS, symptoms can get worse after even small amounts of physical, mental or social activity, often a day or two later."),
+            ("Boom and bust", "Doing a lot on good days and crashing afterwards is a common, exhausting cycle."),
+            ("Brain fog", "Problems with memory and concentration often come with long COVID, ME/CFS and fibromyalgia."),
+            ("Being believed", "Invisible symptoms can mean having to explain and justify your needs again and again."),
         ],
         "tools": [
             ("Already on many devices", [
@@ -413,18 +709,30 @@ TOPICS = [
                 "Online shopping, banking and appointments to save trips.",
                 "Smart-home controls for lights and heating from bed or sofa.",
                 "Notes or symptom diaries, if tracking helps rather than adds worry.",
+                "Timers and gentle reminders to stop and rest before you need to.",
+                "Do not disturb and focus modes to protect rest time.",
             ]),
             ("Low-tech and everyday", [
                 "A perching stool for kitchen tasks and washing.",
                 "Heat packs, supportive pillows and comfortable seating.",
                 "Splitting tasks into smaller pieces across the day or week.",
                 "A \"bad day\" plan: easy meals, a short to-do list and who to call.",
+                "Perching stools, shower chairs and trolleys to save energy at home.",
+                "A written flare plan made on a good day.",
             ]),
             ("Specialist options", [
                 "Pacing apps that estimate activity load (heart-rate based pacing is used by some people with ME/CFS and long COVID).",
                 "Mobility aids such as a wheelchair or scooter for longer distances, to save energy.",
                 "TENS machines, used as advised by a clinician.",
                 "Optional wearables that record trends you may choose to discuss with a clinician.",
+                "Pain management programmes combining movement, psychological therapy and education.",
+                "Wheelchairs, Blue Badges or stairlifts, which NICE recommends considering for people with moderate to very severe ME/CFS.",
+            ]),
+            ("At work and study", [
+                "Flexible hours, remote working and a phased return after sick leave.",
+                "Rest breaks and somewhere to lie down.",
+                "Extended deadlines, recorded lectures and exams at home.",
+                "Agreeing in advance what happens on bad days.",
             ]),
         ],
         "check": [
@@ -432,6 +740,9 @@ TOPICS = [
             "Can you turn off goals, streaks and prompts to do more?",
             "Will it work on your worst days, not just your better ones?",
             "Who sees the health data it collects?",
+            "Does it respect your energy limits, or push you towards fixed targets?",
+            "Does it help on your worst days, not only your best?",
+            "Is it suited to your specific condition, such as ME/CFS?",
         ],
         "steps": [
             ("Notice your energy", "For a week, note which tasks drain you most and when you have most energy."),
@@ -442,8 +753,32 @@ TOPICS = [
             ("Doctor or specialist clinic", "Can investigate symptoms, manage medication and refer to services."),
             ("Pain management or fatigue service", "Can teach pacing and coping strategies tailored to your condition."),
             ("Occupational therapist", "Can help you plan activity and adapt tasks to save energy."),
+            ("Pain management service", "Offers pain management programmes, therapies and medication review."),
+            ("ME/CFS and post-COVID services", "Help with energy management, symptoms and care plans."),
+            ("Physiotherapist", "Helps with movement suited to your condition, within your energy limits."),
         ],
         "note": "Wearables do not diagnose conditions. Tracking is optional, and no app should pressure you to exercise, push through symptoms, or meet someone else's targets.",
+        "facts": [
+            ("NICE calls pain lasting more than 3 months chronic pain, and suggests it may affect a third to a half of the UK population.", "NICE: Chronic primary pain", "https://www.nice.org.uk/news/articles/nice-recommends-range-of-treatments-for-people-with-chronic-primary-pain"),
+            ("NICE recommends exercise programmes, CBT, acceptance and commitment therapy and acupuncture for chronic primary pain, and advises against starting paracetamol, NSAIDs, benzodiazepines or opioids for it.", "NICE: Chronic primary pain", "https://www.nice.org.uk/news/articles/nice-recommends-range-of-treatments-for-people-with-chronic-primary-pain"),
+            ("NICE advises against offering people with ME/CFS any programme with fixed incremental increases in physical activity, such as graded exercise therapy.", "NICE NG206: ME/CFS recommendations", "https://www.nice.org.uk/guidance/ng206/chapter/recommendations"),
+            ("The CDC estimates as many as 3.3 million people in the US have ME/CFS, most of them undiagnosed.", "CDC: ME/CFS clinical overview", "https://www.cdc.gov/me-cfs/hcp/clinical-overview/index.html"),
+            ("The NHS describes long COVID as COVID-19 symptoms lasting longer than 12 weeks, such as fatigue, breathlessness, joint pain and brain fog.", "NHS: Long COVID", "https://www.nhs.uk/conditions/covid-19/long-term-effects-of-covid-19-long-covid/"),
+        ],
+        "faq": [
+            ("What is pacing?", "Planning activity so that you stay within the energy you have, with rest built in, instead of overdoing it and crashing."),
+            ("Should I push through fatigue?", "Usually not. Headway says you can't push your way through fatigue after brain injury, and NICE advises energy management for ME/CFS rather than fixed increases."),
+            ("Is graded exercise therapy recommended for ME/CFS?", "NICE says not to offer it, or any programme with fixed incremental increases in activity, to people with ME/CFS."),
+            ("Does CBT mean my pain is in my head?", "No. CBT and ACT help you manage the impact of pain and reduce distress. NICE says CBT for ME/CFS supports symptom management but is not a cure."),
+            ("Which painkillers help chronic pain?", "That's a question for your doctor or pharmacist. NICE advises against starting some common painkillers for chronic primary pain, so ask for a review rather than changing medicines yourself."),
+            ("Is it okay to use a wheelchair for fatigue?", "Yes. NICE recommends considering aids such as wheelchairs for people with moderate to very severe ME/CFS, and they can save energy with many conditions."),
+            ("How do I explain my condition to others?", "Explain that your energy varies and a good day doesn't mean you're better. Community ideas like spoon theory can help."),
+            ("When should I see a doctor?", "For new, different or worsening symptoms, if low mood lasts more than a couple of weeks, or if pain or fatigue is stopping you eating, drinking or looking after yourself."),
+            ("What is post-exertional malaise?", "A worsening of symptoms after even minimal physical, mental, emotional or social activity, typically starting 12 to 48 hours later. It's a key feature of ME/CFS."),
+            ("Can I get help at work for a fluctuating condition?", "Yes. Employers must consider reasonable adjustments, such as flexible hours, remote working and rest breaks. Agree in advance what happens on bad days."),
+            ("Is long COVID the same as ME/CFS?", "Not necessarily, but they can share symptoms such as fatigue, brain fog and symptoms worsening after activity. Ask your doctor about assessment and post-COVID services."),
+            ("What should I put in a flare plan?", "Your early warning signs, what you'll cut back first, supplies to have ready, who to tell, and when to get medical help."),
+        ],
     },
     {
         "slug": "hips-legs-and-feet",
@@ -460,6 +795,10 @@ TOPICS = [
             ("Distance and endurance", "Walking far, or standing in queues, may cause pain or exhaustion."),
             ("Stairs and steps", "Getting into buildings, vehicles or upstairs may need alternatives."),
             ("Footwear and fit", "Shoes, orthoses and prosthetic sockets need to fit well to stay comfortable."),
+            ("Getting up and down", "Rising from chairs, beds, toilets and the floor can be hard with hip or knee pain or weak legs."),
+            ("Stairs and kerbs", "Steps can become slow, painful or risky."),
+            ("Feeling in the feet", "Nerve damage, for example from diabetes, can hide injuries and affect balance."),
+            ("Fear of falling", "Worry about falling can make people move less, which weakens muscles and balance further."),
         ],
         "tools": [
             ("Already on many devices", [
@@ -467,18 +806,30 @@ TOPICS = [
                 "Maps and transport apps with step-free route options, where available.",
                 "Ride-booking and transport apps that let you request accessible vehicles or assistance.",
                 "Voice assistants to call someone without reaching the phone.",
+                "Location sharing and emergency calling from phones and watches.",
+                "Reminders for daily foot checks or exercises.",
             ]),
             ("Low-tech and everyday", [
                 "Walking sticks, crutches, frames and rollators with seats.",
                 "Stair rails on both sides, and good lighting on stairs.",
                 "Removing trip hazards like loose rugs and trailing cables.",
                 "Supportive footwear and long-handled sponges or sock aids.",
+                "Non-slip bath mats, grab rails and a second stair rail.",
+                "Sock aids, long-handled shoe horns and elastic laces.",
             ]),
             ("Specialist options", [
                 "Ankle-foot orthoses (AFOs) and custom insoles.",
                 "Prostheses, including activity-specific or microprocessor knees.",
                 "Wheelchairs or scooters for longer distances.",
                 "Stairlifts, through-floor lifts and level-access showers.",
+                "A brace, splint or shoe insert for foot drop, or an electrical stimulation device for some people.",
+                "Hand controls and other car adaptations for driving.",
+            ]),
+            ("Feet and footwear", [
+                "Well-fitting shoes or slippers with good grip, as the NHS recommends to help prevent falls.",
+                "Daily foot checks if you have diabetes, as the CDC advises.",
+                "Custom insoles or orthoses from a podiatrist or orthotist.",
+                "Wide-fit or extra-depth shoes to fit swelling or orthoses.",
             ]),
         ],
         "check": [
@@ -486,6 +837,9 @@ TOPICS = [
             "Will it work on the surfaces, slopes and stairs you actually face?",
             "Can it fold or fit into your car or onto public transport?",
             "Who contacts help after a fall alert, and do they know what to do?",
+            "Has a professional checked the fit and height?",
+            "Does it work on stairs, slopes and uneven ground you actually use?",
+            "If it's a fall alert, who will respond, and how quickly?",
         ],
         "steps": [
             ("Check one route", "Walk through your home and note anything that could cause a trip or fall."),
@@ -496,8 +850,32 @@ TOPICS = [
             ("Physiotherapist", "Can assess walking and balance, and recommend and adjust aids."),
             ("Orthotist or prosthetist", "Can make and fit orthoses and prostheses."),
             ("Occupational therapist", "Can advise on home adaptations like rails, stairlifts and bathroom changes."),
+            ("Podiatrist", "Looks after feet and advises on footwear and insoles."),
+            ("Orthotist", "Makes and fits braces, splints and insoles."),
+            ("Falls prevention service", "Assesses falls risk and runs strength and balance programmes."),
         ],
         "note": "Fall alerts can miss a fall or trigger by mistake. Battery, signal, setup and available responders affect whether help can be reached.",
+        "facts": [
+            ("The CDC says more than one in four older people fall each year, and that falls can be prevented.", "CDC: Older adult falls", "https://www.cdc.gov/falls/data-research/facts-stats/index.html"),
+            ("The NHS recommends strength and balance exercises at least twice a week, plus daily activity, to help prevent falls.", "NHS: Falls", "https://www.nhs.uk/conditions/falls/"),
+            ("The CDC advises people with diabetes to check their feet every day and never go barefoot, even indoors.", "CDC: Your feet and diabetes", "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-your-feet.html"),
+            ("The NHS says to wait at least 6 weeks before driving after a hip replacement, and to check with your doctor first.", "NHS: Recovering from a hip replacement", "https://www.nhs.uk/tests-and-treatments/hip-replacement/recovering-from-a-hip-replacement/"),
+            ("The NHS says phantom limb pain after amputation is real, not imaginary, and often improves over time.", "NHS: Amputation", "https://www.nhs.uk/tests-and-treatments/amputation/"),
+        ],
+        "faq": [
+            ("How can I reduce my risk of falling?", "Stay active, do strength and balance exercises, remove trip hazards, wear well-fitting shoes, have eye and hearing tests, and ask about medicines that affect balance."),
+            ("What should I do if I fall and can't get up?", "Call for help with your phone or alarm, keep warm, keep moving your arms and legs, and change position about every 30 minutes until help arrives."),
+            ("Should I help someone up after a fall?", "Not if they may have hurt their head, back, neck or hip, or can't get up. Call your emergency number and keep them warm."),
+            ("What is foot drop?", "Difficulty lifting the front of the foot, which can cause tripping. A brace, physiotherapy or an electrical stimulation device may help."),
+            ("Why are foot checks important with diabetes?", "Diabetes can reduce feeling in the feet, so injuries can go unnoticed. The CDC advises checking every day and getting help quickly for any sore."),
+            ("What equipment will I need after a hip replacement?", "Usually crutches or a frame at first, a raised toilet seat and higher chairs. Your occupational therapist may suggest reachers and sock aids."),
+            ("Can everyone have a prosthetic leg?", "Not everyone is suitable, the NHS says, because it needs extensive rehabilitation. A prosthetist will advise. Many people also use a wheelchair."),
+            ("Can I still drive?", "Often yes, with adaptations such as an automatic gearbox, hand controls or a left-foot accelerator. A driving assessment center can advise."),
+            ("Should I use a walking aid indoors?", "If your balance is unsteady, often yes. A physiotherapist can recommend the right aid and check that it fits your home."),
+            ("How often should someone with diabetes have their feet checked?", "The CDC advises a check at every primary care visit and a full foot exam at least once a year, more often if you have nerve damage."),
+            ("Can I do exercise with knee or hip arthritis?", "Usually yes. Gentle, regular activity such as swimming, cycling and strength exercises often helps. Ask a physiotherapist what suits you."),
+            ("What should I do if my prosthesis rubs?", "Check your skin, stop using it if there's a wound, and contact your prosthetist. Limbs often change shape, so refitting is normal."),
+        ],
     },
     {
         "slug": "work-and-employment",
@@ -1050,6 +1428,60 @@ GUIDES = [
         "title": "Digital accessibility: websites, apps and online services that work for everyone",
         "description": "A detailed, sourced guide to accessible website and mobile app design, WCAG standards, accessible government portals and online applications, captions, transcripts and alternative text, keyboard and screen-reader compatibility, and AI-powered accessibility tools and their limitations.",
     },
+    {
+        "slug": "neurodivergent-minds-tools-and-strategies",
+        "topic": "mind-and-learning", "published": "2026-12-19", "updated": "2026-12-19",
+        "title": "Mind and learning: tools and strategies for ADHD, autism, dyslexia and other neurodivergent minds",
+        "description": "A detailed, sourced guide to executive function, time and reminders, reading and writing tools, dyscalculia, sensory needs and burnout, getting assessed, and support at school and work for neurodivergent people.",
+    },
+    {
+        "slug": "memory-and-neurological-changes",
+        "topic": "memory-and-neurology", "published": "2026-12-19", "updated": "2026-12-19",
+        "title": "Memory and neurological changes: prompts, routines, safety and planning ahead",
+        "description": "A detailed, sourced guide to external memory systems, step-by-step prompts, medicines, mental fatigue, dementia-friendly homes, getting lost, seizure first aid, and legal and driving planning after stroke, brain injury, dementia, epilepsy and other conditions.",
+    },
+    {
+        "slug": "blind-and-low-vision-tools-mobility-and-rights",
+        "topic": "vision", "published": "2026-12-19", "updated": "2026-12-19",
+        "title": "Blindness and low vision: screen readers, magnification, getting around and your rights",
+        "description": "A detailed, sourced guide to screen readers, magnification and display settings, braille, reading print and free libraries, canes, guide dogs and navigation, daily living and money, registration and rights, and living with changing vision.",
+    },
+    {
+        "slug": "hearing-loss-communication-rights-and-protection",
+        "topic": "hearing", "published": "2026-12-19", "updated": "2026-12-19",
+        "title": "Hearing loss in everyday life: communication, sign language, tinnitus and your rights",
+        "description": "A detailed, sourced guide to types of hearing loss, hearing tests, communication tactics, deaf awareness, sign languages and interpreters, tinnitus, safe listening, communication access rights, and support for deaf children and families.",
+    },
+    {
+        "slug": "communication-access-aac-and-being-understood",
+        "topic": "communication", "published": "2026-12-19", "updated": "2026-12-19",
+        "title": "Communication access: AAC, speech differences and being understood",
+        "description": "A detailed, sourced guide to aphasia, dysarthria, stammering and nonspeaking people, augmentative and alternative communication (AAC), voice and message banking, tips for communication partners, phones and emergencies, and communication rights.",
+    },
+    {
+        "slug": "arms-hands-and-grip-adaptive-tools",
+        "topic": "shoulders-arms-and-hands", "published": "2026-12-19", "updated": "2026-12-19",
+        "title": "Shoulders, arms and hands: adaptive tools for reach, grip and computer access",
+        "description": "A detailed, sourced guide to joint protection, kitchen and dressing aids, hands-free phone and computer control, workstation set-up and repetitive strain, living with tremor, upper-limb prosthetics, and getting equipment.",
+    },
+    {
+        "slug": "mobility-aids-wheelchairs-and-getting-around",
+        "topic": "spine-and-mobility", "published": "2026-12-19", "updated": "2026-12-19",
+        "title": "Spine and mobility: walking aids, wheelchairs, seating and getting around",
+        "description": "A detailed, sourced guide to choosing and using walking aids, wheelchairs and scooters, funding, seating and pressure care, safe transfers, step-free access, parking and accessible toilets, repairs, and back pain warning signs.",
+    },
+    {
+        "slug": "living-with-chronic-pain-and-fatigue",
+        "topic": "energy-and-pain", "published": "2026-12-19", "updated": "2026-12-19",
+        "title": "Living with chronic pain and fatigue: pacing, tools and getting support",
+        "description": "A detailed, sourced guide to chronic pain, ME/CFS, fibromyalgia and long COVID, pacing and energy management, energy-saving tools, pain self-management, post-exertional malaise, flare plans, work and study, and being heard by clinicians.",
+    },
+    {
+        "slug": "lower-limb-walking-feet-and-falls",
+        "topic": "hips-legs-and-feet", "published": "2026-12-19", "updated": "2026-12-19",
+        "title": "Hips, knees, legs and feet: footwear, orthotics, prosthetics and preventing falls",
+        "description": "A detailed, sourced guide to footwear and diabetic foot care, orthotics and braces for foot drop, preventing falls and what to do after a fall, recovering from joint replacement, amputation and prosthetic legs, home changes, and driving.",
+    },
 ]
 GUIDE_SRC = Path(__file__).resolve().parent / "guides"
 
@@ -1059,7 +1491,7 @@ PREFS = """<details class="preferences container" id="preferences"><summary>Read
 <fieldset><legend>Reading comfort</legend><div class="control-row"><button type="button" id="contrast" aria-pressed="false" disabled>High contrast</button><button type="button" id="motion" aria-pressed="false" disabled>Reduce motion</button><button type="button" id="spacing" aria-pressed="false" disabled>Comfortable spacing</button></div></fieldset></div>
 <p class="status" id="preference-status" role="status" aria-live="polite" aria-atomic="true">A quiet page by design: no animated backgrounds, flashing, or automatic media.</p></div></details>"""
 
-LAST_REVIEWED = "November 2026"
+LAST_REVIEWED = "December 2026"
 YEAR = "2026"
 
 FOOTER = f"""<!-- footer:start (generated by scripts/build_topics.py) -->
@@ -1087,7 +1519,7 @@ def e(t):
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Waythrough by OCXLY Group",
        "url": f"{SITE}/", "logo": f"{SITE}/images/waythrough-badge.png"}
-REVIEWED_ISO = "2026-11"
+REVIEWED_ISO = "2026-12"
 
 
 def jsonld(data):
@@ -1175,6 +1607,25 @@ def page(i, t):
     steps = "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["steps"])
     helpers = "".join(f'<div class="helper"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["helpers"])
     intro = "".join(f'<p class="lead">{e(p)}</p>' for p in t["intro"])
+    # Optional sections: sourced key facts and common questions
+    facts = ""
+    if t.get("facts"):
+        items = "".join(f'<li>{e(x)} <span class="muted">Source: <a href="{escape(u)}">{e(src)}</a>.</span></li>' for x, src, u in t["facts"])
+        facts = f"""<section class="container page-section" id="facts" tabindex="-1" aria-labelledby="facts-title">
+<h2 id="facts-title">Key facts</h2>
+<p>Checked against the sources named, {LAST_REVIEWED}. Figures and rules change; check them again before relying on them.</p>
+<ul class="checklist sources">{items}</ul>
+</section>
+"""
+    faq = ""
+    if t.get("faq"):
+        qa = "".join(f'<div class="helper"><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q, a in t["faq"])
+        faq = f"""<section class="container page-section" id="faq" tabindex="-1" aria-labelledby="faq-title">
+<h2 id="faq-title">Common questions</h2>
+<div class="helpers">{qa}</div>
+</section>
+"""
+    extra_chips = ('<a class="chip" href="#facts">Key facts</a>' if facts else "") + ('<a class="chip" href="#faq">Common questions</a>' if faq else "")
     guide_links = "".join(
         f'<aside class="callout"><p class="eyebrow">In-depth guide</p><h3><a href="/guides/{g["slug"]}">{e(g["title"])} →</a></h3><p>{e(g["description"])}</p></aside>'
         for g in GUIDES if g.get("topic") == t["slug"]
@@ -1196,7 +1647,7 @@ def page(i, t):
 <span class="number" aria-hidden="true">{n}</span>
 <h1 id="page-title">{e(t['title'])}</h1>
 {intro}
-<nav class="chips" aria-label="On this page"><a class="chip" href="#involves">What it can involve</a><a class="chip" href="#tools">Tools to explore</a><a class="chip" href="#choose">Before you choose</a><a class="chip" href="#start">Try one thing</a><a class="chip" href="#help">Who can help</a></nav>
+<nav class="chips" aria-label="On this page"><a class="chip" href="#involves">What it can involve</a><a class="chip" href="#tools">Tools to explore</a><a class="chip" href="#choose">Before you choose</a><a class="chip" href="#start">Try one thing</a><a class="chip" href="#help">Who can help</a>{extra_chips}</nav>
 </section>
 {PREFS}
 <section class="container page-section" id="involves" tabindex="-1" aria-labelledby="involves-title">
@@ -1225,7 +1676,7 @@ def page(i, t):
 <div class="helpers">{helpers}</div>
 <p class="note" style="margin-top:2rem">{e(t['note'])}</p>
 </section>
-{pager}
+{facts}{faq}{pager}
 """
     path = f"/topics/{t['slug']}"
     schema = page_schema(path, t["title"], t["description"], [("All topics", "/#tools"), (t["title"], path)],
